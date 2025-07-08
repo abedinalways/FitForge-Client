@@ -23,7 +23,7 @@ const Header = () => {
           </Button>
         </Link>
         <Link to='/register'>
-          <Button className="bg-gradient-to-r from-teal-200 to-lime-200 font-bold text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-lime-200 dark:focus:ring-teal-700 text-lg">
+          <Button className="bg-gradient-to-r from-teal-200 to-lime-200 font-bold text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-lime-200 dark:focus:ring-teal-700">
              Sign Up 
           </Button>
         </Link>

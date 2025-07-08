@@ -71,7 +71,7 @@ export default function Banner() {
         {slides.map((slide, idx) => (
           <SwiperSlide key={idx}>
             <div
-              className="w-full h-[30rem] bg-cover bg-center bg-no-repeat flex items-center justify-start px-4 md:px-20"
+              className="w-full md:h-[30rem] bg-cover bg-center bg-no-repeat flex items-center justify-start px-4 md:px-20"
               style={{
                 backgroundImage: `url(${slide.image})`,
               }}
