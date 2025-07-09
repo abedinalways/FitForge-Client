@@ -5,11 +5,11 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router';
-import img01 from '../assets/Banner Images/img01.jpg'
-import img02 from '../assets/Banner Images/img02.jpg'
-import img03 from '../assets/Banner Images/img03.jpg'
-import img04 from '../assets/Banner Images/img04.jpg'
-import img05 from '../assets/Banner Images/img05.jpg'
+import img01 from '../assets/Banner Images/img07.jpg';
+import img02 from '../assets/Banner Images/img02.jpg';
+import img03 from '../assets/Banner Images/img03.jpg';
+import img04 from '../assets/Banner Images/img04.jpg';
+import img05 from '../assets/Banner Images/img05.jpg';
 
 export default function Banner() {
   const slides = [
@@ -55,7 +55,7 @@ export default function Banner() {
     },
   ];
   return (
-    <div className="w-full md:h-[80vh] overflow-hidden  mt-4">
+    <div className="w-full md:h-[80vh] overflow-hidden bg-black mt-4">
       <Swiper
         spaceBetween={30}
         centeredSlides={true}
@@ -80,20 +80,20 @@ export default function Banner() {
                 initial={{ x: -50, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 1 }}
-                className="max-w-lg text-blue-800 bg-black shadow-md p-6 rounded-xl"
+                className="max-w-lg text-lime-200 bg-black shadow-md p-6 rounded-xl"
               >
-                <p className="text-sm font-bold font-[Mulish] tracking-widest uppercase">
+                <p className="text-sm text-lime-100 font-bold font-[Mulish] tracking-widest uppercase">
                   {slide.subtitle}
                 </p>
                 <h2 className="text-3xl md:text-5xl font-extrabold font-[Suse] my-4 py-2">
                   {slide.title}
                 </h2>
-                <p className="mb-4 text-blue-500 font-semibold font-[sora] ">
+                <p className="mb-4 text-lime-400 font-semibold font-[sora] ">
                   {slide.description}
                 </p>
                 <Link
                   to="/"
-                  className="bg-blue-500 hover:bg-blue-600 text-white font-bold font-[Raleway] py-2 px-4 rounded shadow"
+                  className="bg-lime-600 hover:bg-lime-800 text-white font-bold font-[Raleway] py-2 px-4 rounded shadow"
                 >
                   {slide.button}
                 </Link>

@@ -9,22 +9,22 @@ const Header = () => {
         <img src={logo} alt="FitForge" className="w-13" />
         <h1 className="text-2xl">FitForge</h1>
       </div>
-      <div className="flex flex-2 text-lg font-[Outfit] gap-6 items-center justify-center">
+      <div className="md:flex flex-2 text-lg font-[Outfit] gap-6 items-center justify-center hidden ">
         <NavLink>Home</NavLink>
         <NavLink>All Trainer</NavLink>
         <NavLink>All Classes</NavLink>
         <NavLink>Forum</NavLink>
         <NavLink>Dashboard</NavLink>
       </div>
-      <div className="flex justify-end items-center gap-4 flex-1">
-        <Link to='/login'>
+      <div className="md:flex hidden justify-end items-center gap-4 flex-1 ">
+        <Link to="/login">
           <Button className="bg-gradient-to-r from-teal-200 to-lime-200 font-bold text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-lime-200 dark:focus:ring-teal-700 text-lg">
             Login
           </Button>
         </Link>
-        <Link to='/register'>
-          <Button className="bg-gradient-to-r from-teal-200 to-lime-200 font-bold text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-lime-200 dark:focus:ring-teal-700">
-             Sign Up 
+        <Link to="/register">
+          <Button className="bg-gradient-to-r from-teal-200 to-lime-200 font-bold text-gray-900 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-lime-200 dark:focus:ring-teal-700 text-lg">
+            Sign Up
           </Button>
         </Link>
       </div>

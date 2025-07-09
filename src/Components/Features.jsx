@@ -7,37 +7,48 @@ import {
   FaVideo,
   FaAppleAlt,
 } from 'react-icons/fa';
-
+import trainer from '../assets/feature icon/trainer.png';
+import planning from '../assets/feature icon/target.png';
+import progress from '../assets/feature icon/performance.png';
+import community from '../assets/feature icon/team.png';
+import groupClass from '../assets/feature icon/group-class.png';
+import nutrition from '../assets/feature icon/diet.png';
 const features = [
   {
     title: 'Smart Workout Plans',
     description:
       'Get AI-powered personalized routines tailored to your fitness level and goals.',
-    icon: <FaDumbbell className="text-4xl text-blue-500 mb-4" />,
+    icon: <img src={planning} className="w-12" />,
   },
   {
     title: 'Real-Time Progress Tracking',
     description:
       'Monitor your daily achievements and track performance metrics easily.',
-    icon: <FaChartLine className="text-4xl text-green-500 mb-4" />,
+    icon: <img src={progress} className="w-12" />,
   },
   {
     title: 'Community Challenges',
     description:
       'Join challenges, compete with friends, and stay motivated together.',
-    icon: <FaUsers className="text-4xl text-pink-500 mb-4" />,
+    icon: <img src={community} className="w-12" />,
   },
   {
     title: 'Expert Trainers',
     description:
       'Work with certified professionals dedicated to your fitness success.',
-    icon: <FaVideo className="text-4xl text-purple-500 mb-4" />,
+    icon: <img src={trainer} className="w-12" />,
+  },
+  {
+    title: 'Group Classes',
+    description:
+      'Engage in dynamic, instructor-led classes like yoga, HIIT, and Zumba.',
+    icon: <img src={groupClass} className="w-12" />,
   },
   {
     title: 'Nutrition Insights',
     description:
       'Track your meals and get nutrition advice tailored to your goals.',
-    icon: <FaAppleAlt className="text-4xl text-red-500 mb-4" />,
+    icon: <img src={nutrition} className="w-12" />,
   },
 ];
 
@@ -49,7 +60,7 @@ export default function Features() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="text-5xl font-extrabold text-center mb-12 text-white font-[Mulish]"
+        className="md:text-5xl font-extrabold text-center mb-12 text-white font-[Mulish]"
       >
         Featured Highlights
       </motion.h2>
