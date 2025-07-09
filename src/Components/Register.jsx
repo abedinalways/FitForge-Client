@@ -3,8 +3,12 @@ import { Link } from 'react-router';
 import { FaRegUser } from 'react-icons/fa';
 import { FcGoogle } from 'react-icons/fc';
 import Lottie from 'lottie-react';
-import lottie from '../assets/lottie.json'
+import lottie from '../assets/lottie.json';
+import { useState } from 'react';
+import { FaEye } from "react-icons/fa";
+import { FaEyeSlash } from "react-icons/fa";
 export default function Register() {
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="flex items-center relative">
       <div className="relative flex-1 hidden md:block ml-10 w-sm">
@@ -51,7 +55,7 @@ export default function Register() {
               <Label>Photo</Label>
             </div>
             <TextInput
-              id="email2"
+              id="photo2"
               type="photo"
               name="photo"
               placeholder="Enter Your Photo URL"
@@ -65,13 +69,18 @@ export default function Register() {
             </div>
             <TextInput
               id="password2"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               name="password"
+              placeholder="Set a Strong Password"
               required
               shadow
             />
           </div>
-
+          <button onClick={()=>setShowPassword(!showPassword)}
+          className='absolute top-106 left-116'
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </button>
           <div className="flex items-center gap-2">
             <Checkbox id="agree" />
             <Label htmlFor="agree" className="flex">
@@ -94,6 +103,12 @@ export default function Register() {
           <Button type="submit" className="flex items-center gap-2">
             <FcGoogle /> Sign Up With Google
           </Button>
+          <p className="text-[10px] text-white font-semibold text-center">
+            Already have an account? Please
+            <Link to="/login" className="text-blue-600 underline ">
+              Login
+            </Link>
+          </p>
         </form>
       </div>
       <div className="relative flex-1 mr-10 w-sm hidden md:block">
