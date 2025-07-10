@@ -80,20 +80,20 @@ export default function Banner() {
                 initial={{ x: -50, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 1 }}
-                className="max-w-lg text-lime-200 bg-black shadow-md p-6 rounded-xl"
+                className="md:max-w-xl w-xs  text-lime-200 bg-gradient-to-r from-black/80 to-transparent  shadow-xl md:p-6 p-3 rounded-xl"
               >
-                <p className="text-sm text-lime-100 font-bold font-[Mulish] tracking-widest uppercase">
+                <p className="text-[8px] md:text-sm text-lime-100 font-bold font-[Mulish] tracking-widest uppercase">
                   {slide.subtitle}
                 </p>
-                <h2 className="text-3xl md:text-5xl font-extrabold font-[Suse] my-4 py-2">
+                <h2 className="text-[10px] md:text-5xl font-extrabold font-[Suse] md:my-4 md:py-2 my-1 py-1">
                   {slide.title}
                 </h2>
-                <p className="mb-4 text-lime-400 font-semibold font-[sora] ">
+                <p className="md:mb-4 mb-2 text-[7px] md:text-lg  w-1/2 md:w-full text-lime-400 font-semibold font-[sora] ">
                   {slide.description}
                 </p>
                 <Link
                   to="/"
-                  className="bg-lime-600 hover:bg-lime-800 text-white font-bold font-[Raleway] py-2 px-4 rounded shadow"
+                  className="bg-lime-600 hover:bg-lime-800 text-white font-bold font-[Raleway] md:py-2 md:px-4 py-1 px-2 rounded shadow text-xs md:text-xl"
                 >
                   {slide.button}
                 </Link>

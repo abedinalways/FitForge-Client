@@ -55,7 +55,7 @@ const Login = () => {
   }
   return (
     <div className="flex items-center relative">
-      <div className="shadow-xl mx-auto  relative ">
+      <div className="shadow-xl mx-auto  relative w-xs">
         <form
           onSubmit={handleLogin}
           className="flex  mx-auto flex-col gap-4 border-2 border-lime-400 shadow-2xl p-4 bg-gray-900 rounded-xl font-[sora] mt-4 "
@@ -97,7 +97,7 @@ const Login = () => {
             />
           </div>
           <button onClick={() => setShowPassword(!showPassword)}
-          className='absolute top-62 left-62'
+          className='absolute top-62 left-69'
           >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </button>
