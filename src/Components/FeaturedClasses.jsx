@@ -7,9 +7,6 @@ const fetchData = async() => {
   return res.data;
 } 
 const FeaturedClasses =  () => {
-
- 
-  //query
   const { data, isLoading, error } = useQuery({ queryKey: ['featuredClasses'], queryFn: fetchData });
   if (isLoading) return <p>loading data....</p>
   if(error) return <p>Error loading classes</p>;

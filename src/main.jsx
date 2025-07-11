@@ -7,7 +7,6 @@ import { ThemeProvider } from '@material-tailwind/react'
 import { Toaster } from 'react-hot-toast';
 import AuthProvider from './Context/AuthProvider.jsx'
 import {
-  
   QueryClient,
   QueryClientProvider,
 } from '@tanstack/react-query';
