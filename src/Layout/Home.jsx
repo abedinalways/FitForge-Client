@@ -6,6 +6,7 @@ import FeaturedClasses from '../Components/FeaturedClasses';
 import Reviews from '../Components/Reviews';
 import LatestPosts from '../Components/LatestPosts';
 import NewsLetter from '../Components/NewsLetter';
+import Team from '../Components/Team';
 
 const Home = () => {
   return (
@@ -16,7 +17,8 @@ const Home = () => {
       <FeaturedClasses />
       <Reviews />
       <LatestPosts />
-      <NewsLetter/>
+      <NewsLetter />
+      <Team/>
     </div>
   );
 };

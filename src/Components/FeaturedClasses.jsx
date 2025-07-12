@@ -12,9 +12,6 @@ const FeaturedClasses =  () => {
   if(error) return <p>Error loading classes</p>;
   return (
     <div className="px-10 flex flex-col justify-center items-center">
-      <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-6 mb-4">
-        Featured Classes
-      </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-center font-[Nunito]">
         {data.map((classes, index) => (
           <div key={index}>

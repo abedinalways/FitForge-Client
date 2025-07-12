@@ -9,10 +9,15 @@ const NewsLetter = () => {
     e.preventDefault();
     const form = e.target;
     const name = form.name.value;
-    const email =form.email.value;
+    const email = form.email.value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast.error('Please enter a valid email address.');
+      return;
+    }
     const subscriber = { name, email }
     try {
-      const res = await axios.post('/subscriber', subscriber)
+      const res = await axios.post('http://localhost:3000/subscriber', subscriber);
       if (res.data.insertedId) {
         Swal.fire({
           position: 'top-end',
@@ -55,7 +60,7 @@ const NewsLetter = () => {
         </div>
         <div className="flex gap-8 items-center justify-center">
           <div>
-            <Label htmlFor="password1">Your Name</Label>
+            <Label htmlFor="name1">Your Name</Label>
           </div>
           <TextInput
             id="name1"

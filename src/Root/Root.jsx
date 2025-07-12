@@ -9,8 +9,11 @@ import Footer from '../Components/Footer';
 const Root = () => {
   return (
     <div className='relative bg-black'>
-      <Header/>
+      <Header />
+      <div className="min-h-[calc(200vh-200px)]">
       <Outlet />
+      </div>
+      
       <Footer/>
     </div>
   );

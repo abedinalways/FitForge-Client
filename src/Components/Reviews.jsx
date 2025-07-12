@@ -14,7 +14,7 @@ const Reviews = () => {
   const itemsPerPage = 3;
   const { data, isLoading, error } = useQuery({ queryKey: ['reviews'], queryFn: fetchData });
   if (isLoading) return <p>loading data....</p>;
-  if (error) return <p>Error loading classes</p>;
+  if (error) return <p>Error loading reviews</p>;
   //handle next and previes 
   const handlePrev = () => {
     setCurrentIndex(prevIndex =>
