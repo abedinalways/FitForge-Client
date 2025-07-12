@@ -1,6 +1,4 @@
-/*
-	Installed from https://reactbits.dev/tailwind/
-*/
+
 
 import { useEffect, useRef } from "react";
 import { Renderer, Program, Mesh, Triangle, Vec3 } from "ogl";

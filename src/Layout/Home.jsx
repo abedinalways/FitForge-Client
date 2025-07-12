@@ -4,6 +4,8 @@ import Features from '../Components/Features';
 import AboutUs from '../Components/AboutUs';
 import FeaturedClasses from '../Components/FeaturedClasses';
 import Reviews from '../Components/Reviews';
+import LatestPosts from '../Components/LatestPosts';
+import NewsLetter from '../Components/NewsLetter';
 
 const Home = () => {
   return (
@@ -12,7 +14,9 @@ const Home = () => {
       <Features />
       <AboutUs />
       <FeaturedClasses />
-      <Reviews/>
+      <Reviews />
+      <LatestPosts />
+      <NewsLetter/>
     </div>
   );
 };

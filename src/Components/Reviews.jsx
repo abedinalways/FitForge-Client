@@ -3,6 +3,7 @@ import axios from 'axios';
 import React, { useState } from 'react';
 import { FaQuoteLeft, FaStar } from 'react-icons/fa';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
+import Orb from '../Backgrounds/Orb/Orb';
 const fetchData = async () => {
   const res = await axios.get('http://localhost:3000/reviews');
   return res.data;
@@ -17,7 +18,7 @@ const Reviews = () => {
   //handle next and previes 
   const handlePrev = () => {
     setCurrentIndex(prevIndex =>
-      prevIndex === 0 ? Math.floor((data.length - 1 / itemsPerPage) * itemsPerPage) : prevIndex - itemsPerPage); 
+      prevIndex === 0 ? Math.floor((data.length - 1) / itemsPerPage) * itemsPerPage : prevIndex - itemsPerPage); 
   }
   const handleNext = () => {
     setCurrentIndex(prevIndex => prevIndex + itemsPerPage >= data.length ? 0 : prevIndex + itemsPerPage);
@@ -28,6 +29,13 @@ const Reviews = () => {
       <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-4">
         Reviews
       </h1>
+      <Orb
+        
+        hoverIntensity={0.5}
+        rotateOnHover={true}
+        hue={0}
+        forceHoverState={false}
+      />
 
       <div className="relative max-w-6xl mx-auto px-4 py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
