@@ -6,6 +6,9 @@ import Login from '../Components/Login';
 import Register from '../Components/Register';
 import AllTrainer from '../Pages/AllTrainer';
 import TrainerDetails from '../Components/TrainerDetails';
+import PrivateRoute from './PrivateRoute';
+import TrainerBooking from '../Pages/TrainerBooking';
+import Payment from '../Pages/Payment';
 
 
 const router = createBrowserRouter([
@@ -27,8 +30,35 @@ const router = createBrowserRouter([
         hydrateFallbackElement: (
           <span className="loading loading-ball loading-xs"></span>
         ),
-        loader: ({ params }) => fetch(`http://localhost:3000/allTrainer/${params.id}`),
-        Component:TrainerDetails,
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/allTrainer/${params.id}`),
+        Component: TrainerDetails,
+      },
+      {
+        path: '/trainer/:id',
+        hydrateFallbackElement: (
+          <span className="loading loading-ball loading-xs"></span>
+        ),
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/trainer/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <TrainerBooking />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: '/paymentDetail/:id',
+        hydrateFallbackElement: (
+          <span className="loading loading-ball loading-xs"></span>
+        ),
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/paymentDetail/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <Payment/>
+          </PrivateRoute>
+        ),
       },
       {
         path: '/login',

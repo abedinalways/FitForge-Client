@@ -86,7 +86,7 @@ const TrainerDetails = () => {
             <h3 className="font-semibold">Available Slots:</h3>
             <div className="flex flex-col gap-4 justify-center">
               {trainer.availableSlots.map((day, idx) => (
-                <Link>
+                <Link to={`/trainer/${trainer._id}?slot=${day}`}>
                   <Button
                     key={idx}
                     className="text-sm flex flex-col gap-5 py-4 cursor-pointer"
