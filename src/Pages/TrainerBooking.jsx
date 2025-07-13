@@ -48,6 +48,18 @@ const TrainerBooking = () => {
   const handlePackage = (paymentData) => {
     setSelectedPackage(paymentData);
   }
+   const createPaymentUrl = () => {
+     const params = new URLSearchParams(searchParams);
+     params.set('trainerId', bookingData._id);
+
+     if (selectedPackage) {
+       params.set('packageId', selectedPackage._id);
+       params.set('packageName', selectedPackage.Membership);
+       params.set('price', selectedPackage.Payment);
+     }
+
+     return `/payment?${params.toString()}`;
+   };
   return (
     <div className="text-white">
       <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-6 mb-4">
@@ -168,7 +180,7 @@ const TrainerBooking = () => {
       </div>
 
       <Link
-        to={`/paymentDetail/${bookingData._id}?slot=${slot}&package=${selectedPackage?._id}&packageName=${selectedPackage?.Membership}&price=${selectedPackage?.Payment}`}
+        to={createPaymentUrl()}
         className={selectedPackage ? '' : 'pointer-events-none'}
       >
         <Button

@@ -9,6 +9,9 @@ import TrainerDetails from '../Components/TrainerDetails';
 import PrivateRoute from './PrivateRoute';
 import TrainerBooking from '../Pages/TrainerBooking';
 import Payment from '../Pages/Payment';
+import AllClasses from '../Pages/AllClasses';
+import DashboardLayout from '../Layout/DashboardLayout';
+import Dashboard from '../Dashboard/Dashboard';
 
 
 const router = createBrowserRouter([
@@ -48,17 +51,29 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/paymentDetail/:id',
+        path: '/payment',
         hydrateFallbackElement: (
           <span className="loading loading-ball loading-xs"></span>
         ),
-        loader: ({ params }) =>
-          fetch(`http://localhost:3000/paymentDetail/${params.id}`),
+        loader: ({ request }) => {
+          const url = new URL(request.url);
+          const trainerId = url.searchParams.get('trainerId');
+
+          if (!trainerId) {
+            throw new Error('Trainer ID is required');
+          }
+
+          return fetch(`http://localhost:3000/trainer/${trainerId}`);
+        },
         element: (
           <PrivateRoute>
-            <Payment/>
+            <Payment />
           </PrivateRoute>
         ),
+      },
+      {
+        path: '/allClasses',
+        Component: AllClasses,
       },
       {
         path: '/login',
@@ -67,6 +82,16 @@ const router = createBrowserRouter([
       {
         path: '/register',
         Component: Register,
+      },
+    ],
+  },
+  {
+    path: '/',
+    Component: DashboardLayout,
+    children: [
+      {
+        path: '/dashboard',
+        Component: Dashboard,
       },
     ],
   },

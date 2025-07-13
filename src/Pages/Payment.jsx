@@ -1,5 +1,5 @@
 import React, { use, useState } from 'react';
-import { useLoaderData, useSearchParams } from 'react-router';
+import { useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import {
   Card,
   CardBody,
@@ -11,10 +11,124 @@ import {
 import axios from 'axios';
 import { AuthContext } from '../Context/AuthContext';
 import { Label } from 'flowbite-react';
+import { loadStripe } from '@stripe/stripe-js';
+import {
+  Elements,
+  CardElement,
+  useStripe,
+  useElements,
+} from '@stripe/react-stripe-js';
+import toast from 'react-hot-toast';
+
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK_KEY);
+
+const CheckoutForm = ({ paymentData, onSuccess }) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState(null);
+
+  const handleSubmit = async event => {
+    event.preventDefault();
+    setIsProcessing(true);
+    setPaymentError(null);
+
+    if (!stripe || !elements) {
+      return;
+    }
+
+    const cardElement = elements.getElement(CardElement);
+
+    try {
+      // Create payment intent on the backend
+      const { data } = await axios.post(
+        'http://localhost:3000/create-payment-intent',
+        {
+          amount: paymentData.price * 100, // Convert to cents
+          currency: 'usd',
+        }
+      );
+
+      // Confirm payment
+      const { error, paymentIntent } = await stripe.confirmCardPayment(
+        data.clientSecret,
+        {
+          payment_method: {
+            card: cardElement,
+            billing_details: {
+              name: paymentData.customerInfo.name,
+              email: paymentData.customerInfo.email,
+            },
+          },
+        }
+      );
+
+      if (error) {
+        setPaymentError(error.message);
+      } else if (paymentIntent.status === 'succeeded') {
+        // Payment successful, save to database
+        const bookingData = {
+          ...paymentData,
+          paymentIntentId: paymentIntent.id,
+          status: 'completed',
+        };
+
+        await axios.post('http://localhost:3000/payment-booking', bookingData);
+        onSuccess();
+      }
+    } catch (error) {
+      console.error('Payment error:', error);
+      toast.error('payment error')
+      setPaymentError('Payment failed. Please try again.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="p-4 bg-gray-700 rounded-lg">
+        <Label className="text-gray-300 mb-2 block">Card Details:</Label>
+        <CardElement
+          options={{
+            style: {
+              base: {
+                fontSize: '16px',
+                color: '#ffffff',
+                '::placeholder': {
+                  color: '#aab7c4',
+                },
+              },
+              invalid: {
+                color: '#9e2146',
+              },
+            },
+          }}
+        />
+      </div>
+
+      {paymentError && (
+        <div className="text-red-400 text-sm">{paymentError}</div>
+      )}
+
+      <Button
+        type="submit"
+        disabled={!stripe || isProcessing}
+        size="lg"
+        className="w-full bg-lime-500 hover:bg-lime-600 text-black font-bold py-3 mt-6"
+      >
+        {isProcessing ? 'Processing...' : `Pay $${paymentData.price}`}
+      </Button>
+    </form>
+  );
+};
+
+
 
 const Payment = () => {
   const trainerData = useLoaderData(); 
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { user } = use(AuthContext);
   
   const slot = searchParams.get('slot');
@@ -24,8 +138,8 @@ const Payment = () => {
 
   // Form data state
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
+    name: user?.displayName || '',
+    email: user?.email || '',
     phone: '',
     address: '',
    
@@ -40,37 +154,24 @@ const Payment = () => {
     }));
   };
 
-  // Payment submit handler
-  const handlePaymentSubmit = async e => {
-    e.preventDefault();
-
-    try {
+  // Payment success handler
+  const handlePaymentSuccess = () => {
+    toast.success('Payment successful! Your booking has been confirmed')
+    
+    navigate('/dashboard');
+  }
+    
       const paymentData = {
         trainerId: trainerData._id,
         trainerName: trainerData.name,
         slot: slot,
         packageId: packageId,
         packageName: packageName,
-        price: price,
+        price: parseFloat(price),
         customerInfo: formData,
         paymentDate: new Date().toISOString(),
         status: 'pending',
       };
-
-      const response = await axios.post(
-        'http://localhost:3000/payment-booking',
-        paymentData
-      );
-
-      if (response.data.success) {
-        alert('Payment request submitted successfully!');
-        
-      }
-    } catch (error) {
-      console.error('Payment error:', error);
-      alert('Payment failed. Please try again.');
-    }
-  };
 
   return (
     <div className="min-h-screen  text-white p-6">
@@ -134,6 +235,14 @@ const Payment = () => {
                     ${price}
                   </Typography>
                 </div>
+                <div className="flex justify-between items-center border-b border-gray-600 pb-2">
+                  <Typography className="text-gray-300">
+                    Payment Date:
+                  </Typography>
+                  <Typography className="text-lime-300 font-semibold text-xs">
+                    {new Date().toLocaleString()}
+                  </Typography>
+                </div>
 
                 <div className="flex justify-between items-center border-b border-gray-600 pb-2">
                   <Typography className="text-gray-300">Setup Fee:</Typography>
@@ -178,10 +287,10 @@ const Payment = () => {
                 variant="h4"
                 className="mb-6 text-center text-lime-400"
               >
-                Your Information
+                Payment Information
               </Typography>
 
-              <form onSubmit={handlePaymentSubmit} className="space-y-4">
+              <div className="space-y-4">
                 <div>
                   <Label>Full Name:</Label>
                   <Input
@@ -218,7 +327,6 @@ const Payment = () => {
                     type="tel"
                     value={formData.phone}
                     onChange={handleInputChange}
-                   
                     className="text-white"
                     labelProps={{
                       className: 'text-gray-300',
@@ -232,22 +340,26 @@ const Payment = () => {
                     name="address"
                     value={formData.address}
                     onChange={handleInputChange}
-                    
                     className="text-white"
                     labelProps={{
                       className: 'text-gray-300',
                     }}
                   />
                 </div>
+              </div>
+              {/* Stripe Payment Form */}
+              <Elements stripe={stripePromise}>
+                <CheckoutForm
+                  paymentData={paymentData}
+                  onSuccess={handlePaymentSuccess}
+                />
+              </Elements>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-lime-500 hover:bg-lime-600 text-black font-bold py-3 mt-6"
-                >
-                  Proceed to Payment (${price})
-                </Button>
-              </form>
+              {/* Security Info */}
+              <div className="mt-4 text-center text-gray-400 text-sm">
+                <p>🔒 Your payment information is secure and encrypted</p>
+                <p>Powered by Stripe</p>
+              </div>
             </CardBody>
           </Card>
         </div>

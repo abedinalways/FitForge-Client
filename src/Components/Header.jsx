@@ -26,7 +26,7 @@ const Header = () => {
       <div className="md:flex flex-2 text-lg font-[Outfit] gap-6 items-center justify-center hidden ">
         <NavLink>Home</NavLink>
         <NavLink to='allTrainer'>All Trainer</NavLink>
-        <NavLink>All Classes</NavLink>
+        <NavLink to='/allClasses'>All Classes</NavLink>
         <NavLink>Forum</NavLink>
         <NavLink>Dashboard</NavLink>
       </div>
