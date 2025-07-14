@@ -23,7 +23,7 @@ const AllTrainer = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-center items-center ">
         {data.map((trainer, index) => (
           <div key={index}>
-            <div className="bg-gray-800 text-white rounded-2xl p-5 h-110 mx-auto font-[sora] px-4 mx-auto">
+            <div className="bg-gray-800 text-white rounded-2xl p-5 h-110 mx-auto font-[sora] px-4 ">
               <img
                 src={trainer.photo}
                 className="rounded-full w-1/2 h-1/2 mx-auto"

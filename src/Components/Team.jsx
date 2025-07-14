@@ -11,6 +11,7 @@ import {
   IconButton,
   Button,
 } from '@material-tailwind/react';
+import { Link } from 'react-router';
 
 const fetchData = async() => {
   const res = await axios.get('http://localhost:3000/team');
@@ -62,9 +63,11 @@ const Team = () => {
                   </div>
                 </div>
               </CardBody>
-              <Button className="h-10 w-30 p-2 mb-4 cursor-pointer bg-lime-300 text-blue-950">
-                See details
-              </Button>
+              <Link to={`/allTrainer/${trainer._id}`}>
+                <Button className="h-10 w-30 p-2 mb-4 cursor-pointer bg-lime-300 text-blue-950">
+                  See details
+                </Button>
+              </Link>
             </Card>
           </div>
         ))}
