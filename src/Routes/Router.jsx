@@ -12,6 +12,7 @@ import Payment from '../Pages/Payment';
 import AllClasses from '../Pages/AllClasses';
 import DashboardLayout from '../Layout/DashboardLayout';
 import Dashboard from '../Dashboard/Dashboard';
+import Forum from '../Pages/Forum';
 
 
 const router = createBrowserRouter([
@@ -74,6 +75,10 @@ const router = createBrowserRouter([
       {
         path: '/allClasses',
         Component: AllClasses,
+      },
+      {
+        path: '/forum',
+        Component: Forum,
       },
       {
         path: '/login',

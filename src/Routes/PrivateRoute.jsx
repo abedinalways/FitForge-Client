@@ -1,9 +1,9 @@
-import React, { use } from 'react';
+import React, { useContext } from 'react';
 import { AuthContext } from '../Context/AuthContext';
 import { Navigate, useLocation } from 'react-router';
 
 const PrivateRoute = ({ children }) => {
-  const { user, loading } = use(AuthContext);
+  const { user, jwtToken, loading } = useContext(AuthContext);
   const location = useLocation();
   if (loading) {
     return (
@@ -19,8 +19,8 @@ const PrivateRoute = ({ children }) => {
       </>
     );
   }
-  if (!user) {
-    return <Navigate to="/login" state={location.pathname} />;
+  if (!user || !jwtToken) {
+    return <Navigate to="/login" state={{ from: location.pathname }} />;
   }
   return children;
 };

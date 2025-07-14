@@ -27,7 +27,7 @@ const Header = () => {
         <NavLink>Home</NavLink>
         <NavLink to='allTrainer'>All Trainer</NavLink>
         <NavLink to='/allClasses'>All Classes</NavLink>
-        <NavLink>Forum</NavLink>
+        <NavLink to='/forum'>Forum</NavLink>
         <NavLink>Dashboard</NavLink>
       </div>
       {user ? (

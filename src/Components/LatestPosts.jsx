@@ -21,8 +21,34 @@ const fetchData = async () => {
 
 const LatestPosts = () => {
   const { data, isLoading, error } = useQuery({ queryKey: ['latestPosts'], queryFn: fetchData });
-  if (isLoading) return <p>loading data....</p>;
-  if (error) return <p>Error loading classes</p>;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-300">Loading posts...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-red-600 mb-4">Error: {error.message}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const posts = data?.posts || [];
   return (
     <>
       
@@ -32,7 +58,7 @@ const LatestPosts = () => {
 
       <div className="flex justify-center items-center">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  justify-center items-center gap-4">
-          {data.map((post, index) => (
+          {posts.map((post, index) => (
             <div key={index}>
               <Card className="max-w-[24rem] overflow-hidden h-120 bg-gray-800 text-white font-[Raleway]">
                 <CardHeader
