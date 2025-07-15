@@ -9,6 +9,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { auth } from '../Firebase/firebase.init';
+import toast from 'react-hot-toast';
 
 
 const AuthProvider = ({ children }) => {
@@ -21,8 +22,9 @@ const AuthProvider = ({ children }) => {
     const token = localStorage.getItem('jwtToken');
     const storedUser = localStorage.getItem('user');
     if (token && storedUser) {
+      const parsedUser = JSON.parse(storedUser);
       setJwtToken(token);
-      setUser(JSON.parse(storedUser));
+      setUser(parsedUser);
     }
     setLoading(false);
   }, []);
@@ -48,8 +50,10 @@ const AuthProvider = ({ children }) => {
           localStorage.setItem('user', JSON.stringify(data.user));
           setJwtToken(data.token);
           setUser(data.user);
+          toast.success(`Welcome, ${data.user.name}!`);
         } catch (error) {
-          console.error('Error exchanging Firebase token:', error);
+          console.error('Error exchanging Firebase token:', error.message);
+          toast.error(error.message);
           setUser(null);
           setJwtToken(null);
           localStorage.removeItem('jwtToken');
@@ -65,7 +69,9 @@ const AuthProvider = ({ children }) => {
     });
     return () => unsubscribe();
   }, []);
+  
 
+  
   const createUser = async (email, password) => {
     setLoading(true);
     try {

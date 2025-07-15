@@ -96,7 +96,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/dashboard',
-        Component: Dashboard,
+        element:<Dashboard/>,
       },
     ],
   },
