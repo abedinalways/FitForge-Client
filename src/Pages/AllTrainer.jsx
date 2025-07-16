@@ -21,18 +21,18 @@ const AllTrainer = () => {
         Meet Our Trainers
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 justify-center items-center ">
-        {data.map((trainer, index) => (
+        {(data || []).map((trainer, index) => (
           <div key={index}>
             <div className="bg-gray-800 text-white rounded-2xl p-5 h-110 mx-auto font-[sora] px-4 ">
               <img
-                src={trainer.photo}
+                src={trainer?.photo}
                 className="rounded-full w-1/2 h-1/2 mx-auto"
               />
               <h2>{trainer.name}</h2>
               <div className=" rounded">
                 <h3 className="font-semibold mb-2">Areas of Expertise:</h3>
                 <div className="flex flex-wrap gap-1">
-                  {trainer.expertise.map((skill, idx) => (
+                  {(trainer.expertise || []).map((skill, idx) => (
                     <span
                       key={idx}
                       className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs mb-2"
@@ -47,7 +47,7 @@ const AllTrainer = () => {
                   <div className=" rounded">
                     <h3 className="font-semibold">Available Days:</h3>
                     <ul className="list-disc ml-4 mt-1">
-                      {trainer.availableDays.map((day, idx) => (
+                      {(trainer.availableDays || []).map((day, idx) => (
                         <li key={idx} className="text-xs">
                           {day}
                         </li>
@@ -81,7 +81,10 @@ const AllTrainer = () => {
                         alt="linkedin"
                       />
                     </button>
-                    <Link className="cursor-pointer" to={`/allTrainer/${trainer._id}`}>
+                    <Link
+                      className="cursor-pointer"
+                      to={`/allTrainer/${trainer._id}`}
+                    >
                       <Button>Know More</Button>
                     </Link>
                   </span>

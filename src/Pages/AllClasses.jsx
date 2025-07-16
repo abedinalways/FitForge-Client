@@ -60,13 +60,13 @@ const AllClasses = () => {
 
     return allTrainers
       .filter(trainer =>
-        trainer.expertise.some(skill =>
+        (trainer.expertise || []).some(skill =>
           expertiseKeywords.some(
             keyword => skill.toLowerCase() === keyword.toLowerCase()
           )
         )
       )
-      .slice(0, 5); // Limit to 5 trainers
+      .slice(0, 5); 
   };
 
   // Handle page change
@@ -115,7 +115,7 @@ const AllClasses = () => {
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
-      <div className="bg-lime-600 text-white py-12">
+      <div className=" text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="text-5xl font-bold mb-2 text-center">All Classes</h1>
           <p className="text-lg text-center">

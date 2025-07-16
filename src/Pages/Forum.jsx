@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, ThumbsUp, ThumbsDown } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -136,9 +136,11 @@ const Forum = () => {
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
-      <div className="bg-lime-600 text-white py-12">
+      <div className=" text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-5xl font-bold mb-2 text-center">Community Forum</h1>
+          <h1 className="text-5xl font-bold mb-2 text-center">
+            Community Forum
+          </h1>
           <p className="text-lg text-center">
             Share and discover fitness insights with our community.
           </p>
@@ -151,49 +153,53 @@ const Forum = () => {
           <p className="text-center text-gray-300">No posts found</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <div
-                key={post._id}
-                className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow"
-              >
-                {/* Post Image */}
-                <div className="h-48 relative">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover rounded-t-lg"
-                  />
-                </div>
+            {posts.map(post => (
+              <Link to={`/forum/${post._id}`} key={post._id}>
+                <div className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                  {/* Post Image */}
+                  <div className="h-48 relative">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-full object-cover rounded-t-lg"
+                    />
+                  </div>
 
-                {/* Post Info */}
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-gray-900">{post.title}</h3>
-                  <p className="text-gray-500 text-sm mt-1">
-                    By {post.writer} • {new Date(post.date).toLocaleDateString()}
-                  </p>
-                  <p className="text-gray-600 text-sm mt-1 line-clamp-3">{post.description}</p>
+                  {/* Post Info */}
+                  <div className="p-4">
+                    <h3 className="text-lg font-semibold text-gray-900">
+                      {post.title}
+                    </h3>
+                    <p className="text-gray-500 text-sm mt-1">
+                      By {post.writer} •{' '}
+                      {new Date(post.date).toLocaleDateString()}
+                    </p>
+                    <p className="text-gray-600 text-sm mt-1 line-clamp-3">
+                      {post.description}
+                    </p>
 
-                  {/* Voting Section */}
-                  <div className="mt-4 flex items-center gap-4">
-                    <button
-                      onClick={() => handleVote(post._id, 'upvote')}
-                      disabled={upvoteMutation.isLoading}
-                      className="flex items-center gap-1 text-gray-700 hover:text-purple-600 disabled:opacity-50"
-                    >
-                      <ThumbsUp className="w-5 h-5" />
-                      <span>{post.upvotes?.length || 0}</span>
-                    </button>
-                    <button
-                      onClick={() => handleVote(post._id, 'downvote')}
-                      disabled={downvoteMutation.isLoading}
-                      className="flex items-center gap-1 text-gray-700 hover:text-purple-600 disabled:opacity-50"
-                    >
-                      <ThumbsDown className="w-5 h-5" />
-                      <span>{post.downvotes?.length || 0}</span>
-                    </button>
+                    {/* Voting Section */}
+                    <div className="mt-4 flex items-center gap-4">
+                      <button
+                        onClick={() => handleVote(post._id, 'upvote')}
+                        disabled={upvoteMutation.isLoading}
+                        className="flex items-center gap-1 text-gray-700 hover:text-purple-600 disabled:opacity-50"
+                      >
+                        <ThumbsUp className="w-5 h-5" />
+                        <span>{post.upvotes?.length || 0}</span>
+                      </button>
+                      <button
+                        onClick={() => handleVote(post._id, 'downvote')}
+                        disabled={downvoteMutation.isLoading}
+                        className="flex items-center gap-1 text-gray-700 hover:text-purple-600 disabled:opacity-50"
+                      >
+                        <ThumbsDown className="w-5 h-5" />
+                        <span>{post.downvotes?.length || 0}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

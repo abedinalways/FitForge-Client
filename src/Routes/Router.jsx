@@ -1,5 +1,5 @@
 import React from 'react';
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import Root from '../Root/Root';
 import Home from '../Layout/Home';
 import Login from '../Components/Login';
@@ -11,8 +11,30 @@ import TrainerBooking from '../Pages/TrainerBooking';
 import Payment from '../Pages/Payment';
 import AllClasses from '../Pages/AllClasses';
 import DashboardLayout from '../Layout/DashboardLayout';
-import Dashboard from '../Dashboard/Dashboard';
+
 import Forum from '../Pages/Forum';
+
+import AdminRoute from './AdminRoute';
+
+import TrainerRoute from './TrainerRoute';
+
+import MemberRoute from './MemberRoute';
+
+
+import NewsletterSubscribers from '../Dashboard/ComponentsOfDashboard/NewsletterSubscribers';
+import AllTrainers from '../Dashboard/ComponentsOfDashboard/AllTrainers';
+import AppliedTrainers from '../Dashboard/ComponentsOfDashboard/AppliedTrainers';
+import AppliedTrainerDetails from '../Dashboard/ComponentsOfDashboard/AppliedTrainerDetails';
+import Balance from '../Dashboard/ComponentsOfDashboard/Balance';
+import AddClass from '../Dashboard/ComponentsOfDashboard/AddClass';
+import AddForum from '../Dashboard/ComponentsOfDashboard/AddForum';
+import ManageSlots from '../Dashboard/ComponentsOfDashboard/ManageSlots';
+import AddSlot from '../Dashboard/ComponentsOfDashboard/AddSlot';
+import ActivityLog from '../Dashboard/ComponentsOfDashboard/ActivityLog';
+import Profile from '../Dashboard/ComponentsOfDashboard/Profile';
+import BookedTrainer from '../Dashboard/ComponentsOfDashboard/BookedTrainer';
+import ApplyTrainerForm from '../Dashboard/ComponentsOfDashboard/ApplyTrainerForm';
+import ForumDetail from '../Pages/ForumDetails';
 
 
 const router = createBrowserRouter([
@@ -59,11 +81,7 @@ const router = createBrowserRouter([
         loader: ({ request }) => {
           const url = new URL(request.url);
           const trainerId = url.searchParams.get('trainerId');
-
-          if (!trainerId) {
-            throw new Error('Trainer ID is required');
-          }
-
+          if (!trainerId) throw new Error('Trainer ID is required');
           return fetch(`http://localhost:3000/trainer/${trainerId}`);
         },
         element: (
@@ -81,6 +99,10 @@ const router = createBrowserRouter([
         Component: Forum,
       },
       {
+        path: '/forum/:id',
+        Component:ForumDetail,
+      },
+      {
         path: '/login',
         Component: Login,
       },
@@ -91,12 +113,128 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: '/',
+    path: '/dashboard',
     Component: DashboardLayout,
     children: [
       {
-        path: '/dashboard',
-        element:<Dashboard/>,
+        path: 'admin/newsletter-subscribers',
+        element: (
+          <PrivateRoute>
+            <NewsletterSubscribers />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'admin/all-trainers',
+        element: (
+          <AdminRoute>
+            <AllTrainers />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'admin/applied-trainers',
+        element: (
+          <AdminRoute>
+            <AppliedTrainers />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'admin/applied-trainer/:id',
+        element: (
+          <AdminRoute>
+            <AppliedTrainerDetails />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'admin/balance',
+        element: (
+          <AdminRoute>
+            <Balance />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'admin/add-class',
+        element: (
+          <AdminRoute>
+            <AddClass />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'admin/add-forum',
+        element: (
+          <AdminRoute>
+            <AddForum />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'trainer/manage-slots',
+        element: (
+          <TrainerRoute>
+            <ManageSlots />
+          </TrainerRoute>
+        ),
+      },
+      {
+        path: 'trainer/add-slot',
+        element: (
+          <TrainerRoute>
+            <AddSlot />
+          </TrainerRoute>
+        ),
+      },
+      {
+        path: 'trainer/add-forum',
+        element: (
+          <TrainerRoute>
+            <AddForum />
+          </TrainerRoute>
+        ),
+      },
+      {
+        path: 'member/activity-log',
+        element: (
+          <MemberRoute>
+            <ActivityLog />
+          </MemberRoute>
+        ),
+      },
+      {
+        path: 'member/profile',
+        element: (
+          <MemberRoute>
+            <Profile />
+          </MemberRoute>
+        ),
+      },
+      {
+        path: 'member/booked-trainer',
+        element: (
+          <MemberRoute>
+            <BookedTrainer />
+          </MemberRoute>
+        ),
+      },
+      {
+        path: 'member/apply-trainer',
+        element: (
+          <MemberRoute>
+            <ApplyTrainerForm />
+          </MemberRoute>
+        ),
+      },
+      {
+        path: '*',
+        element: (
+          <PrivateRoute>
+            <Navigate to="/dashboard/admin/newsletter-subscribers" />
+          </PrivateRoute>
+        ),
       },
     ],
   },

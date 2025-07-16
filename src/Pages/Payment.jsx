@@ -1,4 +1,4 @@
-import React, { use, useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import {
   Card,
@@ -9,7 +9,7 @@ import {
   Textarea,
 } from '@material-tailwind/react';
 import axios from 'axios';
-import { AuthContext } from '../Context/AuthContext';
+
 import { Label } from 'flowbite-react';
 import { loadStripe } from '@stripe/stripe-js';
 import {
@@ -19,6 +19,8 @@ import {
   useElements,
 } from '@stripe/react-stripe-js';
 import toast from 'react-hot-toast';
+import { useQueryClient } from '@tanstack/react-query';
+import { AuthContext } from '../Context/AuthContext';
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK_KEY);
 
@@ -34,6 +36,7 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
     setPaymentError(null);
 
     if (!stripe || !elements) {
+      setIsProcessing(false);
       return;
     }
 
@@ -46,6 +49,11 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
         {
           amount: paymentData.price * 100, // Convert to cents
           currency: 'usd',
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('jwtToken')}`,
+          },
         }
       );
 
@@ -65,6 +73,7 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
 
       if (error) {
         setPaymentError(error.message);
+        toast.error(`Payment error: ${error.message}`);
       } else if (paymentIntent.status === 'succeeded') {
         // Payment successful, save to database
         const bookingData = {
@@ -73,12 +82,21 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
           status: 'completed',
         };
 
-        await axios.post('http://localhost:3000/payment-booking', bookingData);
+        const bookingResponse = await axios.post(
+          'http://localhost:3000/payment-booking',
+          bookingData,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('jwtToken')}`,
+            },
+          }
+        );
+        console.log('Booking response:', bookingResponse.data); // Debug log
         onSuccess();
       }
     } catch (error) {
       console.error('Payment error:', error);
-      toast.error('payment error')
+      toast.error('Payment failed: ' + error.message);
       setPaymentError('Payment failed. Please try again.');
     } finally {
       setIsProcessing(false);
@@ -123,14 +141,13 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
   );
 };
 
-
-
 const Payment = () => {
-  const trainerData = useLoaderData(); 
+  const trainerData = useLoaderData();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { user } = use(AuthContext);
-  
+  const { user } = useContext(AuthContext);
+  const queryClient = useQueryClient();
+
   const slot = searchParams.get('slot');
   const packageId = searchParams.get('package');
   const packageName = searchParams.get('packageName');
@@ -138,11 +155,10 @@ const Payment = () => {
 
   // Form data state
   const [formData, setFormData] = useState({
-    name: user?.displayName || '',
+    name: user?.displayName || user?.name || '',
     email: user?.email || '',
     phone: '',
     address: '',
-   
   });
 
   // Form input change handler
@@ -156,25 +172,26 @@ const Payment = () => {
 
   // Payment success handler
   const handlePaymentSuccess = () => {
-    toast.success('Payment successful! Your booking has been confirmed')
-    
-    navigate('/dashboard');
-  }
-    
-      const paymentData = {
-        trainerId: trainerData._id,
-        trainerName: trainerData.name,
-        slot: slot,
-        packageId: packageId,
-        packageName: packageName,
-        price: parseFloat(price),
-        customerInfo: formData,
-        paymentDate: new Date().toISOString(),
-        status: 'pending',
-      };
+    toast.success('Payment successful! Your booking has been confirmed');
+    queryClient.invalidateQueries(['bookedTrainer']);
+    navigate('/dashboard/member/booked-trainer');
+  };
+
+  const paymentData = {
+    userId: user?.uid || user?._id || '', // Include user ID for backend filtering
+    trainerId: trainerData._id,
+    trainerName: trainerData.name,
+    slot: slot,
+    packageId: packageId,
+    packageName: packageName,
+    price: parseFloat(price),
+    customerInfo: formData,
+    paymentDate: new Date().toISOString(),
+    status: 'pending',
+  };
 
   return (
-    <div className="min-h-screen  text-white p-6">
+    <div className="min-h-screen text-white p-6 font-[raleway]">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-extrabold text-center mb-8 font-[Mulish]">
           Payment Details
@@ -295,7 +312,7 @@ const Payment = () => {
                   <Label>Full Name:</Label>
                   <Input
                     name="name"
-                    value={user?.displayName}
+                    value={formData.name}
                     onChange={handleInputChange}
                     readOnly
                     className="text-white"
@@ -310,7 +327,7 @@ const Payment = () => {
                   <Input
                     name="email"
                     type="email"
-                    value={user.email}
+                    value={formData.email}
                     onChange={handleInputChange}
                     readOnly
                     className="text-white"

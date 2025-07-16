@@ -10,7 +10,7 @@ const Root = () => {
   return (
     <div className='relative bg-black'>
       <Header />
-      <div className="min-h-[calc(200vh-200px)]">
+      <div className="min-h-[calc(100vh-200px)]">
       <Outlet />
       </div>
       

@@ -99,6 +99,12 @@ const TrainerDetails = () => {
           </Card>
         </div>
       </div>
+      <div className='font-[Suse] flex flex-col justify-center items-center mt-6 bg-lime-200 w-96 mx-auto rounded-2xl p-10 ml-100'>
+        <h1 className='text-3xl text-center font-bold text-gray-800 mb-5'>Career Oportunity</h1>
+        <Link to={'/dashboard/member/apply-trainer'}>
+          <Button>Be A Trainer</Button>
+        </Link>
+      </div>
     </div>
   );
 };

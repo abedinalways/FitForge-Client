@@ -45,7 +45,7 @@ const Login = () => {
     googleSignIn()
     .then(result => {
       console.log(result);
-      toast.success('Logged in with Google successfully!');
+      
       navigate('/');
     })
     .catch(error => {

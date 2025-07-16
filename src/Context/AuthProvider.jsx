@@ -11,67 +11,85 @@ import {
 import { auth } from '../Firebase/firebase.init';
 import toast from 'react-hot-toast';
 
+const API_URL = 'http://localhost:3000'; 
 
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null); 
   const [jwtToken, setJwtToken] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Load JWT from localStorage on mount
+  //Fetch latest user info from backend `/me`
+  const fetchUserInfo = async token => {
+    try {
+      const res = await fetch(`${API_URL}/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!res.ok) throw new Error('Failed to fetch user info');
+
+      const data = await res.json();
+      setUser(data);
+      localStorage.setItem('user', JSON.stringify(data));
+    } catch (err) {
+      console.error(err.message);
+      toast.error('Session expired, please login again');
+      handleLogout(); // Force logout if token invalid
+    }
+  };
+
+  // ✅ Save JWT & Fetch user
+  const saveTokenAndFetchUser = async token => {
+    setJwtToken(token);
+    localStorage.setItem('jwtToken', token);
+    await fetchUserInfo(token);
+  };
+
+  // ✅ Load from localStorage on mount
   useEffect(() => {
     const token = localStorage.getItem('jwtToken');
     const storedUser = localStorage.getItem('user');
+
     if (token && storedUser) {
-      const parsedUser = JSON.parse(storedUser);
       setJwtToken(token);
-      setUser(parsedUser);
+      setUser(JSON.parse(storedUser));
+      fetchUserInfo(token); // refresh role from backend
     }
     setLoading(false);
   }, []);
 
-  // Monitor Firebase auth state
+  // ✅ Firebase Auth observer
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async currentUser => {
-      if (currentUser) {
+    const unsubscribe = onAuthStateChanged(auth, async firebaseUser => {
+      if (firebaseUser) {
         try {
-          // Get Firebase ID token
-          const idToken = await currentUser.getIdToken();
-          // Exchange for custom JWT
-          const response = await fetch('http://localhost:3000/auth/firebase', {
+          const idToken = await firebaseUser.getIdToken();
+          const res = await fetch(`${API_URL}/auth/firebase`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ idToken }),
           });
-          const data = await response.json();
-          if (!response.ok) throw new Error(data.error || 'Failed to get JWT');
 
-          // Store JWT and user data
-          localStorage.setItem('jwtToken', data.token);
-          localStorage.setItem('user', JSON.stringify(data.user));
-          setJwtToken(data.token);
-          setUser(data.user);
-          toast.success(`Welcome, ${data.user.name}!`);
+          const data = await res.json();
+          if (!res.ok)
+            throw new Error(data.error || 'Failed to exchange Firebase token');
+
+          await saveTokenAndFetchUser(data.token);
+          toast.success(`Welcome, ${data.user.name || data.user.email}!`);
         } catch (error) {
-          console.error('Error exchanging Firebase token:', error.message);
+          console.error('Firebase login error:', error.message);
           toast.error(error.message);
-          setUser(null);
-          setJwtToken(null);
-          localStorage.removeItem('jwtToken');
-          localStorage.removeItem('user');
+          handleLogout();
         }
       } else {
-        setUser(null);
-        setJwtToken(null);
-        localStorage.removeItem('jwtToken');
-        localStorage.removeItem('user');
+        handleLogout();
       }
       setLoading(false);
     });
+
     return () => unsubscribe();
   }, []);
-  
 
-  
+  // ✅ Create user with email/password
   const createUser = async (email, password) => {
     setLoading(true);
     try {
@@ -81,24 +99,27 @@ const AuthProvider = ({ children }) => {
         password
       );
       const idToken = await userCredential.user.getIdToken();
-      const response = await fetch('http://localhost:3000/auth/firebase', {
+
+      const res = await fetch(`${API_URL}/auth/firebase`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to register');
-      localStorage.setItem('jwtToken', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      setJwtToken(data.token);
-      setUser(data.user);
-    } catch (error) {
-      console.log(error.message)
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Registration failed');
+
+      await saveTokenAndFetchUser(data.token);
+      toast.success('Account created successfully!');
+    } catch (err) {
+      console.error(err.message);
+      toast.error(err.message);
     } finally {
       setLoading(false);
     }
   };
 
+  // ✅ Sign in with email/password
   const signInUser = async (email, password) => {
     setLoading(true);
     try {
@@ -108,74 +129,85 @@ const AuthProvider = ({ children }) => {
         password
       );
       const idToken = await userCredential.user.getIdToken();
-      const response = await fetch('http://localhost:3000/auth/firebase', {
+
+      const res = await fetch(`${API_URL}/auth/firebase`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to login');
-      localStorage.setItem('jwtToken', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      setJwtToken(data.token);
-      setUser(data.user);
-    } catch (error) {
-      console.log(error.message);
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Login failed');
+
+      await saveTokenAndFetchUser(data.token);
+      toast.success(`Welcome back, ${data.user.name || data.user.email}!`);
+    } catch (err) {
+      console.error(err.message);
+      toast.error(err.message);
     } finally {
       setLoading(false);
     }
   };
 
+  // ✅ Google Sign-In
   const googleSignIn = async () => {
     setLoading(true);
     try {
       const provider = new GoogleAuthProvider();
       const userCredential = await signInWithPopup(auth, provider);
       const idToken = await userCredential.user.getIdToken();
-      const response = await fetch('http://localhost:3000/auth/firebase', {
+
+      const res = await fetch(`${API_URL}/auth/firebase`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
       });
-      const data = await response.json();
-      if (!response.ok)
-        throw new Error(data.error || 'Failed to sign in with Google');
-      localStorage.setItem('jwtToken', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
-      setJwtToken(data.token);
-      setUser(data.user);
-    } catch (error) {
-      console.log(error.message);
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Google sign-in failed');
+
+      await saveTokenAndFetchUser(data.token);
+      toast.success(`Welcome, ${data.user.name || data.user.email}!`);
+    } catch (err) {
+      console.error(err.message);
+      toast.error(err.message);
     } finally {
       setLoading(false);
     }
   };
 
-  const signOutUser = async () => {
-    setLoading(true);
-    try {
-      await signOut(auth);
-      setUser(null);
-      setJwtToken(null);
-      localStorage.removeItem('jwtToken');
-      localStorage.removeItem('user');
-    } catch (error) {
-      console.log(error.message);
-    } finally {
-      setLoading(false);
-    }
+  // ✅ Logout
+  const handleLogout = async () => {
+    await signOut(auth);
+    setUser(null);
+    setJwtToken(null);
+    localStorage.removeItem('jwtToken');
+    localStorage.removeItem('user');
   };
+
+  // ✅ Role helpers
+  const role = user?.role;
+  const isAdmin = role === 'admin';
+  const isTrainer = role === 'trainer';
+  const isMember = role === 'member';
 
   const userInfo = {
     loading,
     user,
     jwtToken,
+    role,
+    isAdmin,
+    isTrainer,
+    isMember,
     createUser,
     signInUser,
-    signOutUser,
     googleSignIn,
+    signOutUser: handleLogout,
   };
-  return <AuthContext value={userInfo}>{children}</AuthContext>;
+
+  return (
+    <AuthContext.Provider value={userInfo}>{children}</AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;
