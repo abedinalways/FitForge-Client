@@ -1,4 +1,3 @@
-
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import React from 'react';
@@ -7,69 +6,91 @@ import {
   CardHeader,
   CardBody,
   Typography,
-  Avatar,
-  IconButton,
   Button,
 } from '@material-tailwind/react';
 import { Link } from 'react-router';
 
-const fetchData = async() => {
+const fetchData = async () => {
   const res = await axios.get('http://localhost:3000/team');
   return res.data;
-}
+};
+
 const Team = () => {
-  const { data, isLoading, error } = useQuery({ queryKey: ['team'], queryFn: fetchData });
-  if (isLoading) return <p>loading.....</p>
-  if (error) return <p>Error Loading team </p>
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['team'],
+    queryFn: fetchData,
+  });
+
+  if (isLoading)
+    return <p className="text-center mt-6 text-white">Loading...</p>;
+  if (error)
+    return <p className="text-center mt-6 text-red-400">Error loading team!</p>;
+
   return (
-    <div className="max-h-screen mt-16 px-6 mx-auto">
-      <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-6 mb-4">
+    <div className="mt-6 px-4 sm:px-6 md:px-10 max-w-7xl mx-auto">
+      {/* Heading */}
+      <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-center font-extrabold font-[Mulish] text-white mt-4 mb-8">
         Meet Our Trainers
       </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+
+      {/* Responsive Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {data.map((trainer, index) => (
-          <div key={index}>
-            <Card
+          <Card
+            key={index}
+            color="transparent"
+            shadow={false}
+            className="flex flex-col justify-between bg-gray-800 text-lime-100 p-4 rounded-xl hover:shadow-lg transition-all duration-300"
+          >
+            {/* Image */}
+            <CardHeader
               color="transparent"
+              floated={false}
               shadow={false}
-              className="h-3/5 max-w-[26rem] bg-gray-800 text-lime-100 p-5 font-[relaway]"
+              className="mx-0 flex items-center justify-center"
             >
-              <CardHeader
-                color="transparent"
-                floated={false}
-                shadow={false}
-                className="mx-0 flex items-center gap-4 pt-0 pb-8"
-              >
-                <img src={trainer.photo} className="rounded-xl" alt="" />
-              </CardHeader>
-              <CardBody className="mb-6 p-0">
-                <Typography className="text-xl font-bold">
-                  {trainer.name}
+              <img
+                src={trainer.photo}
+                className="rounded-xl object-cover w-full h-48 sm:h-56 md:h-64"
+                alt={trainer.name}
+              />
+            </CardHeader>
+
+            {/* Card Body */}
+            <CardBody className="flex flex-col flex-grow">
+              <Typography className="text-lg sm:text-xl font-bold text-center sm:text-left">
+                {trainer.name}
+              </Typography>
+
+              <p className="line-clamp-3 text-sm sm:text-base mt-2 text-gray-300">
+                {trainer.bio}
+              </p>
+
+              {/* Expertise */}
+              <div className="mt-4">
+                <Typography className="font-semibold text-sm sm:text-base mb-2">
+                  Areas of Expertise:
                 </Typography>
-                <p className="line-clamp-2">{trainer.bio}</p>
-                <div className="rounded">
-                  <Typography className="font-semibold mb-1">
-                    Areas of Expertise:
-                  </Typography>
-                  <div className="flex flex-wrap gap-1">
-                    {trainer.expertise.map((skill, idx) => (
-                      <span
-                        key={idx}
-                        className="bg-blue-100 font-[sora] text-xs text-blue-950 px-2 py-1 rounded-full font-bold"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap gap-2">
+                  {trainer.expertise.map((skill, idx) => (
+                    <span
+                      key={idx}
+                      className="bg-blue-100 font-[sora] text-xs sm:text-sm text-blue-950 px-2 py-1 rounded-full font-semibold"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-              </CardBody>
-              <Link to={`/allTrainer/${trainer._id}`}>
-                <Button className="h-10 w-30 p-2 mb-4 cursor-pointer bg-lime-300 text-blue-950">
-                  See details
-                </Button>
-              </Link>
-            </Card>
-          </div>
+              </div>
+            </CardBody>
+
+            {/* Button */}
+            <Link to={`/allTrainer/${trainer._id}`} className="mt-4">
+              <Button className="w-full py-2 text-sm sm:text-base bg-lime-300 text-blue-950 font-semibold hover:bg-lime-400 transition-colors">
+                See details
+              </Button>
+            </Link>
+          </Card>
         ))}
       </div>
     </div>

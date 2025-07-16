@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import {
   Routes,
   Route,
@@ -10,6 +10,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { Menu, X } from 'lucide-react';
 
 import NewsletterSubscribers from '../Dashboard/ComponentsOfDashboard/NewsletterSubscribers';
 import AllTrainers from '../Dashboard/ComponentsOfDashboard/AllTrainers';
@@ -23,7 +24,7 @@ import AddSlot from '../Dashboard/ComponentsOfDashboard/AddSlot';
 import ActivityLog from '../Dashboard/ComponentsOfDashboard/ActivityLog';
 import Profile from '../Dashboard/ComponentsOfDashboard/Profile';
 import BookedTrainer from '../Dashboard/ComponentsOfDashboard/BookedTrainer';
-import logo from '/generated-image.png'
+import logo from '/generated-image.png';
 import {
   UserCircleIcon,
   HomeIcon,
@@ -46,6 +47,8 @@ const DashboardLayout = () => {
   const { user, loading, isAdmin, isTrainer, isMember, signOutUser } =
     useContext(AuthContext);
   const navigate = useNavigate();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
 
   // Fetch user info to ensure role is up-to-date
   const { isLoading: userLoading } = useQuery({
@@ -109,7 +112,7 @@ const DashboardLayout = () => {
         ...baseLinks,
         {
           path: '/dashboard/admin/newsletter-subscribers',
-          label: 'Newsletter Subscribers',
+          label: 'Newsletter',
           icon: <NewspaperIcon className="w-5 h-5" />,
           description: 'Manage subscribers',
         },
@@ -121,7 +124,7 @@ const DashboardLayout = () => {
         },
         {
           path: '/dashboard/admin/applied-trainers',
-          label: 'Applied Trainers',
+          label: 'Applications',
           icon: <ClipboardDocumentListIcon className="w-5 h-5" />,
           description: 'Review applications',
         },
@@ -133,13 +136,13 @@ const DashboardLayout = () => {
         },
         {
           path: '/dashboard/admin/add-class',
-          label: 'Add New Class',
+          label: 'Add Class',
           icon: <PlusCircleIcon className="w-5 h-5" />,
           description: 'Create new classes',
         },
         {
           path: '/dashboard/admin/add-forum',
-          label: 'Add Forum Post',
+          label: 'Add Post',
           icon: <BookOpenIcon className="w-5 h-5" />,
           description: 'Create forum posts',
         },
@@ -155,13 +158,13 @@ const DashboardLayout = () => {
         },
         {
           path: '/dashboard/trainer/add-slot',
-          label: 'Add New Slot',
+          label: 'Add Slot',
           icon: <PlusCircleIcon className="w-5 h-5" />,
           description: 'Create new slots',
         },
         {
           path: '/dashboard/trainer/add-forum',
-          label: 'Add Forum Post',
+          label: 'Add Post',
           icon: <BookOpenIcon className="w-5 h-5" />,
           description: 'Create forum posts',
         },
@@ -217,49 +220,89 @@ const DashboardLayout = () => {
 
   return (
     <div className="min-h-screen bg-black text-lime-100 font-[Inter]">
-      {/* Header */}
-      <header className="bg-gray-800 shadow-lg text-lime-100 md:mx-26 rounded-2xl">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+      {/* Mobile Header */}
+      <header className="bg-gray-800 shadow-lg text-lime-100 md:mx-26 rounded-b-2xl md:rounded-2xl md:mt-0 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
           <div className="flex justify-between items-center">
-            <Link to="/" className="flex items-center space-x-3">
-              <div className="w-10 h-10  rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">
-                  <img src={logo} />
-                </span>
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold text-lime-200 font-[sora]">FitForge</h1>
-                <p className="text-sm text-gray-100">Dashboard</p>
-              </div>
-            </Link>
+            <div className="flex items-center space-x-3">
+              <button
+                className="md:hidden p-1 text-gray-200"
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              >
+                {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
 
-            <div className="flex items-center space-x-4">
-              {/* Search */}
-              <div className="relative hidden md:block">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
+              <Link to="/" className="flex items-center space-x-3">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">
+                    <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
+                  </span>
+                </div>
+                <div>
+                  <h1 className="text-xl md:text-2xl font-bold text-lime-200 font-[sora]">
+                    FitForge
+                  </h1>
+                  <p className="text-xs md:text-sm text-gray-100">Dashboard</p>
+                </div>
+              </Link>
+            </div>
 
+            {/* Desktop Search */}
+            <div className="hidden md:block relative flex-1 max-w-md mx-4">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <input
+                type="text"
+                placeholder="Search..."
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+
+            {/* Mobile Search Toggle */}
+            <button
+              className="md:hidden p-2 text-gray-200"
+              onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
+            >
+              <Search size={20} />
+            </button>
+
+            {/* Mobile Search Bar */}
+            {isMobileSearchOpen && (
+              <div className="md:hidden absolute top-16 left-0 right-0 bg-gray-800 p-3 shadow-lg">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                  <input
+                    type="text"
+                    placeholder="Search..."
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    autoFocus
+                  />
+                  <button
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                    onClick={() => setIsMobileSearchOpen(false)}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="hidden md:flex items-center space-x-4">
               {/* Notifications */}
-              <button className="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+              <button className="relative p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <Bell className="w-5 h-5" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
               </button>
 
               {/* Settings */}
-              <button className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+              <button className="p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <Settings className="w-5 h-5" />
               </button>
 
               {/* User Profile */}
-              <div className="flex items-center space-x-3 pl-4 border-l border-gray-200">
-                <div className="text-right">
+              <div className="flex items-center space-x-3 pl-4 border-l border-gray-600">
+                <div className="text-right hidden md:block">
                   <div className="flex items-center space-x-2">
-                    <p className="text-sm font-semibold text-gray-800">
+                    <p className="text-sm font-semibold text-gray-200">
                       {user?.displayName || user?.name || 'User'}
                     </p>
                     <span
@@ -268,19 +311,29 @@ const DashboardLayout = () => {
                       {roleBadge.text}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-100">{user?.email}</p>
+                  <p className="text-xs text-gray-300">{user?.email}</p>
                 </div>
                 <div className="relative">
-                  <UserCircleIcon className="w-10 h-10 text-gray-100" />
-                  <img src={user?.photoURL}/>
+                  <UserCircleIcon className="w-8 h-8 text-gray-200" />
                 </div>
-                <button
-                  onClick={handleLogout}
-                  className="p-2 text-gray-200 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                  title="Logout"
-                >
-                  <LogOut className="w-5 h-5" />
-                </button>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="p-2 text-gray-200 hover:text-red-500 hover:bg-gray-700 rounded-lg transition-colors hidden md:block"
+                title="Logout"
+              >
+                <LogOut className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Mobile Profile Icon */}
+            <div className="md:hidden flex items-center space-x-2">
+              <button className="p-1 text-gray-200">
+                <Bell className="w-5 h-5" />
+              </button>
+              <div className="relative">
+                <UserCircleIcon className="w-8 h-8 text-gray-200" />
               </div>
             </div>
           </div>
@@ -288,21 +341,52 @@ const DashboardLayout = () => {
       </header>
 
       <div className="flex max-w-7xl mx-auto">
+        {/* Sidebar - Mobile Overlay */}
+        <div
+          className={`fixed inset-0 z-40 bg-black bg-opacity-50 transition-opacity md:hidden ${
+            isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+          onClick={() => setIsSidebarOpen(false)}
+        ></div>
+
         {/* Sidebar */}
-        <aside className="w-72 bg-gray-800 shadow-2xl max-h-screen rounded-md text-white">
-          <div className="p-6">
-            <nav className="space-y-2">
+        <aside
+          className={`w-72 bg-gray-800 shadow-2xl h-screen fixed md:sticky md:top-0 z-50 transform transition-transform duration-300 ease-in-out md:translate-x-0 ${
+            isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <div className="p-4 md:p-6 h-full flex flex-col">
+            <div className="mb-6 flex items-center justify-between md:hidden">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+                  <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
+                </div>
+                <div>
+                  <h1 className="text-xl font-bold text-lime-200">FitForge</h1>
+                  <p className="text-xs text-gray-100">Dashboard</p>
+                </div>
+              </div>
+              <button
+                className="p-1 text-gray-200"
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <nav className="space-y-2 flex-1 overflow-y-auto">
               {getNavLinks().map(link => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `group flex items-center space-x-3 p-4 rounded-xl transition-all duration-200 ${
+                    `group flex items-center space-x-3 p-3 md:p-4 rounded-xl transition-all duration-200 ${
                       isActive
-                        ? `bg-gradient-to-r ${getRoleColor()} text-white shadow-lg transform scale-105`
+                        ? `bg-gradient-to-r ${getRoleColor()} text-white shadow-lg`
                         : 'text-white hover:bg-lime-600 hover:text-white'
                     }`
                   }
+                  onClick={() => setIsSidebarOpen(false)}
                 >
                   {({ isActive }) => (
                     <>
@@ -336,12 +420,43 @@ const DashboardLayout = () => {
                 </NavLink>
               ))}
             </nav>
+
+            {/* Mobile User Info */}
+            <div className="mt-auto pt-4 border-t border-gray-700 md:hidden">
+              <div className="flex items-center space-x-3">
+                <div className="relative">
+                  <UserCircleIcon className="w-10 h-10 text-gray-200" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center space-x-2">
+                    <p className="text-sm font-semibold text-gray-200">
+                      {user?.displayName || user?.name || 'User'}
+                    </p>
+                    <span
+                      className={`px-2 py-1 text-xs font-medium rounded-full ${roleBadge.color}`}
+                    >
+                      {roleBadge.text}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-300 truncate">
+                    {user?.email}
+                  </p>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="p-2 text-gray-200 hover:text-red-500"
+                  title="Logout"
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
           </div>
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 p-10">
-          <div className="bg-gray-800 text-amber-800 p-6 rounded-2xl shadow-xl min-h-[calc(100vh-120px)] overflow-hidden">
+        <main className="flex-1 p-4 md:p-6 md:ml-0 text-orange-900">
+          <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-xl min-h-[calc(100vh-120px)]">
             <Routes>
               {isAdmin && (
                 <>
@@ -381,7 +496,7 @@ const DashboardLayout = () => {
                   />
                   <Route
                     path="/member/apply-trainer"
-                    element={<ApplyTrainerForm/>}
+                    element={<ApplyTrainerForm />}
                   />
                   <Route path="/member/profile" element={<Profile />} />
                   <Route
