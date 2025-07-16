@@ -42,6 +42,7 @@ import {
 import { AuthContext } from '../Context/AuthContext';
 import { LogOut, Bell, Settings, Search } from 'lucide-react';
 import ApplyTrainerForm from '../Dashboard/ComponentsOfDashboard/ApplyTrainerForm';
+import { Helmet } from 'react-helmet-async';
 
 const DashboardLayout = () => {
   const { user, loading, isAdmin, isTrainer, isMember, signOutUser } =
@@ -219,317 +220,329 @@ const DashboardLayout = () => {
   const roleBadge = getRoleBadge();
 
   return (
-    <div className="min-h-screen bg-black text-lime-100 font-[Inter]">
-      {/* Mobile Header */}
-      <header className="bg-gray-800 shadow-lg text-lime-100 md:mx-26 rounded-b-2xl md:rounded-2xl md:mt-0 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              <button
-                className="md:hidden p-1 text-gray-200"
-                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              >
-                {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-
-              <Link to="/" className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">
-                    <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
-                  </span>
-                </div>
-                <div>
-                  <h1 className="text-xl md:text-2xl font-bold text-lime-200 font-[sora]">
-                    FitForge
-                  </h1>
-                  <p className="text-xs md:text-sm text-gray-100">Dashboard</p>
-                </div>
-              </Link>
-              <Link to="/">
-                {' '}
-                <House />
-              </Link>
-            </div>
-
-            {/* Desktop Search */}
-            <div className="hidden md:block relative flex-1 max-w-md mx-4">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <input
-                type="text"
-                placeholder="Search..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-
-            {/* Mobile Search Toggle */}
-            <button
-              className="md:hidden p-2 text-gray-200"
-              onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
-            >
-              <Search size={20} />
-            </button>
-
-            {/* Mobile Search Bar */}
-            {isMobileSearchOpen && (
-              <div className="md:hidden absolute top-16 left-0 right-0 bg-gray-800 p-3 shadow-lg">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                  <input
-                    type="text"
-                    placeholder="Search..."
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    autoFocus
-                  />
-                  <button
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                    onClick={() => setIsMobileSearchOpen(false)}
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="hidden md:flex items-center space-x-4">
-              {/* Notifications */}
-              <button className="relative p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
-                <Bell className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
-              </button>
-
-              {/* Settings */}
-              <button className="p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
-                <Settings className="w-5 h-5" />
-              </button>
-
-              {/* User Profile */}
-              <div className="flex items-center space-x-3 pl-4 border-l border-gray-600">
-                <div className="text-right hidden md:block">
-                  <div className="flex items-center space-x-2">
-                    <p className="text-sm font-semibold text-gray-200">
-                      {user?.displayName || user?.name || 'User'}
-                    </p>
-                    <span
-                      className={`px-2 py-1 text-xs font-medium rounded-full ${roleBadge.color}`}
-                    >
-                      {roleBadge.text}
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-300">{user?.email}</p>
-                </div>
-                <div className="relative">
-                  <UserCircleIcon className="w-8 h-8 text-gray-200" />
-                </div>
-              </div>
-
-              <button
-                onClick={handleLogout}
-                className="p-2 text-gray-200 hover:text-red-500 hover:bg-gray-700 rounded-lg transition-colors hidden md:block"
-                title="Logout"
-              >
-                <LogOut className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Mobile Profile Icon */}
-            <div className="md:hidden flex items-center space-x-2">
-              <button className="p-1 text-gray-200">
-                <Bell className="w-5 h-5" />
-              </button>
-              <div className="relative">
-                <UserCircleIcon className="w-8 h-8 text-gray-200" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div className="flex max-w-7xl mx-auto">
-        {/* Sidebar - Mobile Overlay */}
-        <div
-          className={`fixed inset-0 z-40 bg-black bg-opacity-50 transition-opacity md:hidden ${
-            isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-          onClick={() => setIsSidebarOpen(false)}
-        ></div>
-
-        {/* Sidebar */}
-        <aside
-          className={`w-72 bg-gray-800 shadow-2xl h-screen fixed md:sticky md:top-0 z-50 transform transition-transform duration-300 ease-in-out md:translate-x-0 ${
-            isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
-        >
-          <div className="p-4 md:p-6 h-full flex flex-col">
-            <div className="mb-6 flex items-center justify-between md:hidden">
+    <>
+      <Helmet>
+        <title>Dashboard||FitForge</title>
+      </Helmet>
+      <div className="min-h-screen bg-black text-lime-100 font-[Inter]">
+        {/* Mobile Header */}
+        <header className="bg-gray-800 shadow-lg text-lime-100 md:mx-26 rounded-b-2xl md:rounded-2xl md:mt-0 sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
+            <div className="flex justify-between items-center">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center">
-                  <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
-                </div>
-                <div>
-                  <h1 className="text-xl font-bold text-lime-200">FitForge</h1>
-                  <p className="text-xs text-gray-100">Dashboard</p>
-                </div>
-              </div>
-              <button
-                className="p-1 text-gray-200"
-                onClick={() => setIsSidebarOpen(false)}
-              >
-                <X size={24} />
-              </button>
-            </div>
-
-            <nav className="space-y-2 flex-1 overflow-y-auto">
-              {getNavLinks().map(link => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `group flex items-center space-x-3 p-3 md:p-4 rounded-xl transition-all duration-200 ${
-                      isActive
-                        ? `bg-gradient-to-r ${getRoleColor()} text-white shadow-lg`
-                        : 'text-white hover:bg-lime-600 hover:text-white'
-                    }`
-                  }
-                  onClick={() => setIsSidebarOpen(false)}
+                <button
+                  className="md:hidden p-1 text-gray-200"
+                  onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 >
-                  {({ isActive }) => (
-                    <>
-                      <div
-                        className={`${
-                          isActive
-                            ? 'text-white'
-                            : 'text-gray-400 group-hover:text-gray-200'
-                        }`}
-                      >
-                        {link.icon}
-                      </div>
-                      <div className="flex-1">
-                        <div
-                          className={`font-medium ${
-                            isActive ? 'text-white' : 'text-gray-200'
-                          }`}
-                        >
-                          {link.label}
-                        </div>
-                        <div
-                          className={`text-xs ${
-                            isActive ? 'text-blue-100' : 'text-gray-200'
-                          }`}
-                        >
-                          {link.description}
-                        </div>
-                      </div>
-                    </>
-                  )}
-                </NavLink>
-              ))}
-            </nav>
+                  {isSidebarOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
 
-            {/* Mobile User Info */}
-            <div className="mt-auto pt-4 border-t border-gray-700 md:hidden">
-              <div className="flex items-center space-x-3">
-                <div className="relative">
-                  <UserCircleIcon className="w-10 h-10 text-gray-200" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2">
-                    <p className="text-sm font-semibold text-gray-200">
-                      {user?.displayName || user?.name || 'User'}
-                    </p>
-                    <span
-                      className={`px-2 py-1 text-xs font-medium rounded-full ${roleBadge.color}`}
-                    >
-                      {roleBadge.text}
+                <Link to="/" className="flex items-center space-x-3">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+                    <span className="text-white font-bold text-xl">
+                      <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
                     </span>
                   </div>
-                  <p className="text-xs text-gray-300 truncate">
-                    {user?.email}
-                  </p>
+                  <div>
+                    <h1 className="text-xl md:text-2xl font-bold text-lime-200 font-[sora]">
+                      FitForge
+                    </h1>
+                    <p className="text-xs md:text-sm text-gray-100">
+                      Dashboard
+                    </p>
+                  </div>
+                </Link>
+                <Link to="/">
+                  {' '}
+                  <House />
+                </Link>
+              </div>
+
+              {/* Desktop Search */}
+              <div className="hidden md:block relative flex-1 max-w-md mx-4">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+
+              {/* Mobile Search Toggle */}
+              <button
+                className="md:hidden p-2 text-gray-200"
+                onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
+              >
+                <Search size={20} />
+              </button>
+
+              {/* Mobile Search Bar */}
+              {isMobileSearchOpen && (
+                <div className="md:hidden absolute top-16 left-0 right-0 bg-gray-800 p-3 shadow-lg">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                    <input
+                      type="text"
+                      placeholder="Search..."
+                      className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      autoFocus
+                    />
+                    <button
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                      onClick={() => setIsMobileSearchOpen(false)}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
                 </div>
+              )}
+
+              <div className="hidden md:flex items-center space-x-4">
+                {/* Notifications */}
+                <button className="relative p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+                  <Bell className="w-5 h-5" />
+                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+                </button>
+
+                {/* Settings */}
+                <button className="p-2 text-gray-200 hover:text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+                  <Settings className="w-5 h-5" />
+                </button>
+
+                {/* User Profile */}
+                <div className="flex items-center space-x-3 pl-4 border-l border-gray-600">
+                  <div className="text-right hidden md:block">
+                    <div className="flex items-center space-x-2">
+                      <p className="text-sm font-semibold text-gray-200">
+                        {user?.displayName || user?.name || 'User'}
+                      </p>
+                      <span
+                        className={`px-2 py-1 text-xs font-medium rounded-full ${roleBadge.color}`}
+                      >
+                        {roleBadge.text}
+                      </span>
+                    </div>
+                    <p className="text-xs text-gray-300">{user?.email}</p>
+                  </div>
+                  <div className="relative">
+                    <UserCircleIcon className="w-8 h-8 text-gray-200" />
+                  </div>
+                </div>
+
                 <button
                   onClick={handleLogout}
-                  className="p-2 text-gray-200 hover:text-red-500"
+                  className="p-2 text-gray-200 hover:text-red-500 hover:bg-gray-700 rounded-lg transition-colors hidden md:block"
                   title="Logout"
                 >
                   <LogOut className="w-5 h-5" />
                 </button>
               </div>
+
+              {/* Mobile Profile Icon */}
+              <div className="md:hidden flex items-center space-x-2">
+                <button className="p-1 text-gray-200">
+                  <Bell className="w-5 h-5" />
+                </button>
+                <div className="relative">
+                  <UserCircleIcon className="w-8 h-8 text-gray-200" />
+                </div>
+              </div>
             </div>
           </div>
-        </aside>
+        </header>
 
-        {/* Main Content */}
-        <main className="flex-1 p-4 md:p-6 md:ml-0 text-orange-900">
-          <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-xl min-h-[calc(100vh-120px)]">
-            <Routes>
-              {isAdmin && (
-                <>
-                  <Route
-                    path="/admin/newsletter-subscribers"
-                    element={<NewsletterSubscribers />}
-                  />
-                  <Route path="/admin/all-trainers" element={<AllTrainers />} />
-                  <Route
-                    path="/admin/applied-trainers"
-                    element={<AppliedTrainers />}
-                  />
-                  <Route
-                    path="/admin/applied-trainer/:id"
-                    element={<AppliedTrainerDetails />}
-                  />
-                  <Route path="/admin/balance" element={<Balance />} />
-                  <Route path="/admin/add-class" element={<AddClass />} />
-                  <Route path="/admin/add-forum" element={<AddForum />} />
-                </>
-              )}
-              {isTrainer && (
-                <>
-                  <Route
-                    path="/trainer/manage-slots"
-                    element={<ManageSlots />}
-                  />
-                  <Route path="/trainer/add-slot" element={<AddSlot />} />
-                  <Route path="/trainer/add-forum" element={<AddForum />} />
-                </>
-              )}
-              {isMember && (
-                <>
-                  <Route
-                    path="/member/activity-log"
-                    element={<ActivityLog />}
-                  />
-                  <Route
-                    path="/member/apply-trainer"
-                    element={<ApplyTrainerForm />}
-                  />
-                  <Route path="/member/profile" element={<Profile />} />
-                  <Route
-                    path="/member/booked-trainer"
-                    element={<BookedTrainer />}
-                  />
-                </>
-              )}
-              <Route path="/member/profile" element={<Profile />} />
-              <Route
-                path="*"
-                element={
-                  <Navigate
-                    to={
-                      isAdmin
-                        ? '/dashboard/admin/newsletter-subscribers'
-                        : isTrainer
-                        ? '/dashboard/trainer/manage-slots'
-                        : '/dashboard/member/activity-log'
+        <div className="flex max-w-7xl mx-auto">
+          {/* Sidebar - Mobile Overlay */}
+          <div
+            className={`fixed inset-0 z-40 bg-black bg-opacity-50 transition-opacity md:hidden ${
+              isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+            onClick={() => setIsSidebarOpen(false)}
+          ></div>
+
+          {/* Sidebar */}
+          <aside
+            className={`w-72 bg-gray-800 shadow-2xl h-screen fixed md:sticky md:top-0 z-50 transform transition-transform duration-300 ease-in-out md:translate-x-0 ${
+              isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
+            <div className="p-4 md:p-6 h-full flex flex-col">
+              <div className="mb-6 flex items-center justify-between md:hidden">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center">
+                    <img src={logo} className="w-8 h-8" alt="FitForge Logo" />
+                  </div>
+                  <div>
+                    <h1 className="text-xl font-bold text-lime-200">
+                      FitForge
+                    </h1>
+                    <p className="text-xs text-gray-100">Dashboard</p>
+                  </div>
+                </div>
+                <button
+                  className="p-1 text-gray-200"
+                  onClick={() => setIsSidebarOpen(false)}
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
+              <nav className="space-y-2 flex-1 overflow-y-auto">
+                {getNavLinks().map(link => (
+                  <NavLink
+                    key={link.path}
+                    to={link.path}
+                    className={({ isActive }) =>
+                      `group flex items-center space-x-3 p-3 md:p-4 rounded-xl transition-all duration-200 ${
+                        isActive
+                          ? `bg-gradient-to-r ${getRoleColor()} text-white shadow-lg`
+                          : 'text-white hover:bg-lime-600 hover:text-white'
+                      }`
                     }
-                    replace
-                  />
-                }
-              />
-            </Routes>
-          </div>
-        </main>
+                    onClick={() => setIsSidebarOpen(false)}
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <div
+                          className={`${
+                            isActive
+                              ? 'text-white'
+                              : 'text-gray-400 group-hover:text-gray-200'
+                          }`}
+                        >
+                          {link.icon}
+                        </div>
+                        <div className="flex-1">
+                          <div
+                            className={`font-medium ${
+                              isActive ? 'text-white' : 'text-gray-200'
+                            }`}
+                          >
+                            {link.label}
+                          </div>
+                          <div
+                            className={`text-xs ${
+                              isActive ? 'text-blue-100' : 'text-gray-200'
+                            }`}
+                          >
+                            {link.description}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </NavLink>
+                ))}
+              </nav>
+
+              {/* Mobile User Info */}
+              <div className="mt-auto pt-4 border-t border-gray-700 md:hidden">
+                <div className="flex items-center space-x-3">
+                  <div className="relative">
+                    <UserCircleIcon className="w-10 h-10 text-gray-200" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2">
+                      <p className="text-sm font-semibold text-gray-200">
+                        {user?.displayName || user?.name || 'User'}
+                      </p>
+                      <span
+                        className={`px-2 py-1 text-xs font-medium rounded-full ${roleBadge.color}`}
+                      >
+                        {roleBadge.text}
+                      </span>
+                    </div>
+                    <p className="text-xs text-gray-300 truncate">
+                      {user?.email}
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleLogout}
+                    className="p-2 text-gray-200 hover:text-red-500"
+                    title="Logout"
+                  >
+                    <LogOut className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Content */}
+          <main className="flex-1 p-4 md:p-6 md:ml-0 text-orange-900">
+            <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-xl min-h-[calc(100vh-120px)]">
+              <Routes>
+                {isAdmin && (
+                  <>
+                    <Route
+                      path="/admin/newsletter-subscribers"
+                      element={<NewsletterSubscribers />}
+                    />
+                    <Route
+                      path="/admin/all-trainers"
+                      element={<AllTrainers />}
+                    />
+                    <Route
+                      path="/admin/applied-trainers"
+                      element={<AppliedTrainers />}
+                    />
+                    <Route
+                      path="/admin/applied-trainer/:id"
+                      element={<AppliedTrainerDetails />}
+                    />
+                    <Route path="/admin/balance" element={<Balance />} />
+                    <Route path="/admin/add-class" element={<AddClass />} />
+                    <Route path="/admin/add-forum" element={<AddForum />} />
+                  </>
+                )}
+                {isTrainer && (
+                  <>
+                    <Route
+                      path="/trainer/manage-slots"
+                      element={<ManageSlots />}
+                    />
+                    <Route path="/trainer/add-slot" element={<AddSlot />} />
+                    <Route path="/trainer/add-forum" element={<AddForum />} />
+                  </>
+                )}
+                {isMember && (
+                  <>
+                    <Route
+                      path="/member/activity-log"
+                      element={<ActivityLog />}
+                    />
+                    <Route
+                      path="/member/apply-trainer"
+                      element={<ApplyTrainerForm />}
+                    />
+                    <Route path="/member/profile" element={<Profile />} />
+                    <Route
+                      path="/member/booked-trainer"
+                      element={<BookedTrainer />}
+                    />
+                  </>
+                )}
+                <Route path="/member/profile" element={<Profile />} />
+                <Route
+                  path="*"
+                  element={
+                    <Navigate
+                      to={
+                        isAdmin
+                          ? '/dashboard/admin/newsletter-subscribers'
+                          : isTrainer
+                          ? '/dashboard/trainer/manage-slots'
+                          : '/dashboard/member/activity-log'
+                      }
+                      replace
+                    />
+                  }
+                />
+              </Routes>
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
