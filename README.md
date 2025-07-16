@@ -1,4 +1,8 @@
+# FitForge Frontend
 
+![FitForge](https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-abedinalways/blob/main/Screenshot%202025-07-16%20223444.png)
+
+The frontend of **FitForge**, a fitness platform, provides a responsive and user-friendly interface for members to apply as trainers, view their application status, and interact with fitness-related features. Built with React and styled with Material Tailwind, it ensures a seamless experience across devices.
 FitForge Client-side
 The frontend of FitForge, a fitness platform, provides a responsive and user-friendly interface for members to apply as trainers, view their application status, and interact with fitness-related features. Built with React and styled with Material Tailwind, it ensures a seamless experience across devices.
 
