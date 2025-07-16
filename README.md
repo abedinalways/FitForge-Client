@@ -14,7 +14,10 @@ Contributing
 License
 
 Live Link https://fitforge-5c5d1.web.app
-Features
+
+
+
+Features:
 
 Trainer Application Form: Submit detailed trainer applications with specialization, experience, certifications, and availability.
 Activity Log: Displays application statuses (pending, approved, rejected) with details like rejection reasons.
