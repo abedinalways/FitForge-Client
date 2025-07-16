@@ -13,7 +13,7 @@ Project Structure
 Contributing
 License
 
-
+Live Link https://fitforge-5c5d1.web.app
 Features
 
 Trainer Application Form: Submit detailed trainer applications with specialization, experience, certifications, and availability.
@@ -45,7 +45,7 @@ Firebase project with Authentication enabled (email/password and Google Sign-In)
 
 Installation
 
-Clone the Repository:git clone https://github.com/yourusername/fitforge-frontend.git
+Clone the Repository:git clone https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-abedinalways.git
 cd fitforge-frontend
 
 
@@ -135,5 +135,4 @@ Push to the branch: git push origin feature/your-feature.
 Open a pull request with a clear description.
 
 
-License
-MIT License
+
