@@ -2,17 +2,22 @@ import { QueryClient, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import React from 'react';
 import { Card } from 'flowbite-react';
-const fetchData = async() => {
-  const res= await axios.get('http://localhost:3000/featuredClasses');
+const fetchData = async () => {
+  const res = await axios.get(
+    'https://fitforge-sage.vercel.app/featuredClasses'
+  );
   return res.data;
-} 
-const FeaturedClasses =  () => {
-  const { data, isLoading, error } = useQuery({ queryKey: ['featuredClasses'], queryFn: fetchData });
-  if (isLoading) return <p>loading data....</p>
-  if(error) return <p>Error loading classes</p>;
+};
+const FeaturedClasses = () => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['featuredClasses'],
+    queryFn: fetchData,
+  });
+  if (isLoading) return <p>loading data....</p>;
+  if (error) return <p>Error loading classes</p>;
   return (
     <>
-      <h1 className=" font-[Mulish] font-extrabold text-center mt-6 mb-4 md:text-5xl text-white">
+      <h1 className=" font-[Mulish] font-extrabold text-center mt-6 mb-4 md:text-5xl text-3xl text-white">
         Featured Classes
       </h1>
       <div className=" flex flex-col justify-center items-center">

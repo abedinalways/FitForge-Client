@@ -9,9 +9,12 @@ const ManageSlots = () => {
     queryKey: ['slots'],
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
-      const response = await axios.get('http://localhost:3000/slots', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.get(
+        'https://fitforge-sage.vercel.app/slots',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       return response.data;
     },
     onError: () => toast.error('Failed to fetch slots'),
@@ -20,7 +23,7 @@ const ManageSlots = () => {
   const deleteSlot = useMutation({
     mutationFn: async slotId => {
       const token = localStorage.getItem('jwtToken');
-      await axios.delete(`http://localhost:3000/slots/${slotId}`, {
+      await axios.delete(`https://fitforge-sage.vercel.app/slots/${slotId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
     },

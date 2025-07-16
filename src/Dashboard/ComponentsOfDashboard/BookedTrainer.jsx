@@ -15,30 +15,38 @@ const BookedTrainer = () => {
     trainerId: '',
   });
 
- const { data: bookings, isLoading, error } = useQuery({
-   queryKey: ['bookedTrainer'],
-   queryFn: async () => {
-     const token = localStorage.getItem('jwtToken');
-     const response = await axios.get(
-       'http://localhost:3000/member/booked-trainers',
-       {
-         headers: { Authorization: `Bearer ${token}` },
-       }
-     );
-     return response.data;
-   },
-   onError: err => {
-     console.error('Fetch booked trainers error:', err);
-     toast.error('Failed to fetch booked trainers: ' + err.message);
-   },
- });
+  const {
+    data: bookings,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ['bookedTrainer'],
+    queryFn: async () => {
+      const token = localStorage.getItem('jwtToken');
+      const response = await axios.get(
+        'https://fitforge-sage.vercel.app/member/booked-trainers',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      return response.data;
+    },
+    onError: err => {
+      console.error('Fetch booked trainers error:', err);
+      toast.error('Failed to fetch booked trainers: ' + err.message);
+    },
+  });
 
   const submitReview = useMutation({
     mutationFn: async data => {
       const token = localStorage.getItem('jwtToken');
-      const response = await axios.post('http://localhost:3000/reviews', data, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.post(
+        'https://fitforge-sage.vercel.app/reviews',
+        data,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       console.log('Review submission response:', response.data); // Debug log
       return response.data;
     },

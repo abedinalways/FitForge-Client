@@ -25,9 +25,12 @@ const ActivityLog = () => {
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
       if (!token) throw new Error('No token found');
-      const response = await axios.get('http://localhost:3000/activity-log', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.get(
+        'https://fitforge-sage.vercel.app/activity-log',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       console.log('Activity log response:', response.data); // Debug log
       return response.data;
     },

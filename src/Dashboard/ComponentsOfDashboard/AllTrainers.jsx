@@ -9,9 +9,12 @@ const AllTrainers = () => {
     queryKey: ['trainers'],
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
-      const response = await axios.get('http://localhost:3000/trainers', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.get(
+        'https://fitforge-sage.vercel.app/trainers',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       return response.data;
     },
     onError: () => toast.error('Failed to fetch trainers'),
@@ -21,7 +24,7 @@ const AllTrainers = () => {
     mutationFn: async trainerId => {
       const token = localStorage.getItem('jwtToken');
       await axios.put(
-        `http://localhost:3000/trainers/${trainerId}`,
+        `https://fitforge-sage.vercel.app/trainers/${trainerId}`,
         {},
         {
           headers: { Authorization: `Bearer ${token}` },

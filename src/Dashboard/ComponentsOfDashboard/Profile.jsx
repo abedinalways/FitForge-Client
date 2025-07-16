@@ -4,7 +4,6 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../Context/AuthContext';
 
-
 const Profile = () => {
   const { user } = useContext(AuthContext);
   const queryClient = useQueryClient();
@@ -17,7 +16,7 @@ const Profile = () => {
     queryKey: ['user'],
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
-      const response = await axios.get('http://localhost:3000/me', {
+      const response = await axios.get('https://fitforge-sage.vercel.app/me', {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data;
@@ -34,7 +33,7 @@ const Profile = () => {
   const updateProfile = useMutation({
     mutationFn: async data => {
       const token = localStorage.getItem('jwtToken');
-      await axios.put('http://localhost:3000/profile', data, {
+      await axios.put('https://fitforge-sage.vercel.app/profile', data, {
         headers: { Authorization: `Bearer ${token}` },
       });
     },

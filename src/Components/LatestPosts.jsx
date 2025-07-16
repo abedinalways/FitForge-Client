@@ -12,15 +12,16 @@ import {
 } from '@material-tailwind/react';
 import { Link } from 'react-router';
 
-
-
 const fetchData = async () => {
-  const res = await axios.get('http://localhost:3000/posts');
+  const res = await axios.get('https://fitforge-sage.vercel.app/posts');
   return res.data;
-}
+};
 
 const LatestPosts = () => {
-  const { data, isLoading, error } = useQuery({ queryKey: ['latestPosts'], queryFn: fetchData });
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['latestPosts'],
+    queryFn: fetchData,
+  });
   if (isLoading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
@@ -51,8 +52,7 @@ const LatestPosts = () => {
   const posts = data?.posts || [];
   return (
     <>
-      
-      <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-6">
+      <h1 className="md:text-5xl text-3xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-6">
         Latest Community Posts
       </h1>
 

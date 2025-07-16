@@ -5,32 +5,38 @@ import { FaQuoteLeft, FaStar } from 'react-icons/fa';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import Orb from '../Backgrounds/Orb/Orb';
 const fetchData = async () => {
-  const res = await axios.get('http://localhost:3000/reviews');
+  const res = await axios.get('https://fitforge-sage.vercel.app/reviews');
   return res.data;
-}
+};
 const Reviews = () => {
-  
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 3;
-  const { data, isLoading, error } = useQuery({ queryKey: ['reviews'], queryFn: fetchData });
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['reviews'],
+    queryFn: fetchData,
+  });
   if (isLoading) return <p>loading data....</p>;
   if (error) return <p>Error loading reviews</p>;
-  //handle next and previes 
+  //handle next and previes
   const handlePrev = () => {
     setCurrentIndex(prevIndex =>
-      prevIndex === 0 ? Math.floor((data.length - 1) / itemsPerPage) * itemsPerPage : prevIndex - itemsPerPage); 
-  }
+      prevIndex === 0
+        ? Math.floor((data.length - 1) / itemsPerPage) * itemsPerPage
+        : prevIndex - itemsPerPage
+    );
+  };
   const handleNext = () => {
-    setCurrentIndex(prevIndex => prevIndex + itemsPerPage >= data.length ? 0 : prevIndex + itemsPerPage);
-  }
+    setCurrentIndex(prevIndex =>
+      prevIndex + itemsPerPage >= data.length ? 0 : prevIndex + itemsPerPage
+    );
+  };
   const currentReviews = data.slice(currentIndex, currentIndex + itemsPerPage);
   return (
     <>
-      <h1 className="md:text-5xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-4">
+      <h1 className="md:text-5xl text-3xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-4">
         Reviews
       </h1>
       <Orb
-        
         hoverIntensity={0.5}
         rotateOnHover={true}
         hue={0}

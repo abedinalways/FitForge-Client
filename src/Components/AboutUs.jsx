@@ -5,7 +5,7 @@ export default function AboutUs() {
   return (
     <section className="py-16 px-4 bg-black">
       <motion.h2
-        className="md:text-5xl font-extrabold text-center mb-12 text-white font-[Mulish]"
+        className="md:text-5xl text-3xl font-extrabold text-center mb-12 text-white font-[Mulish]"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}

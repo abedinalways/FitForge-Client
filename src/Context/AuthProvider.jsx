@@ -11,10 +11,10 @@ import {
 import { auth } from '../Firebase/firebase.init';
 import toast from 'react-hot-toast';
 
-const API_URL = 'http://localhost:3000'; 
+const API_URL = 'https://fitforge-sage.vercel.app';
 
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null); 
+  const [user, setUser] = useState(null);
   const [jwtToken, setJwtToken] = useState(null);
   const [loading, setLoading] = useState(true);
 

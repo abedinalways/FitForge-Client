@@ -18,7 +18,7 @@ const AddSlot = () => {
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
       const response = await axios.get(
-        'http://localhost:3000/applied-trainers',
+        'https://fitforge-sage.vercel.app/applied-trainers',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -35,7 +35,7 @@ const AddSlot = () => {
     queryKey: ['classes'],
     queryFn: async () => {
       const response = await axios.get(
-        'http://localhost:3000/allClassesComplete'
+        'https://fitforge-sage.vercel.app/allClassesComplete'
       );
       return response.data;
     },
@@ -45,7 +45,7 @@ const AddSlot = () => {
   const addSlot = useMutation({
     mutationFn: async data => {
       const token = localStorage.getItem('jwtToken');
-      await axios.post('http://localhost:3000/slots', data, {
+      await axios.post('https://fitforge-sage.vercel.app/slots', data, {
         headers: { Authorization: `Bearer ${token}` },
       });
     },

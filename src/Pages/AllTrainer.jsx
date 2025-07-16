@@ -5,7 +5,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const fetchData = async () => {
-  const res = await axios.get('http://localhost:3000/allTrainer');
+  const res = await axios.get('https://fitforge-sage.vercel.app/allTrainer');
   return res.data;
 };
 const AllTrainer = () => {

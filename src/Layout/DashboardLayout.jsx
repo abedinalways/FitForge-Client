@@ -11,7 +11,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Menu, X } from 'lucide-react';
-
+import { House } from 'lucide-react';
 import NewsletterSubscribers from '../Dashboard/ComponentsOfDashboard/NewsletterSubscribers';
 import AllTrainers from '../Dashboard/ComponentsOfDashboard/AllTrainers';
 import AppliedTrainers from '../Dashboard/ComponentsOfDashboard/AppliedTrainers';
@@ -56,7 +56,7 @@ const DashboardLayout = () => {
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
       if (!token) throw new Error('No token found');
-      const response = await axios.get('http://localhost:3000/me', {
+      const response = await axios.get('https://fitforge-sage.vercel.app/me', {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data;
@@ -244,6 +244,10 @@ const DashboardLayout = () => {
                   </h1>
                   <p className="text-xs md:text-sm text-gray-100">Dashboard</p>
                 </div>
+              </Link>
+              <Link to="/">
+                {' '}
+                <House />
               </Link>
             </div>
 

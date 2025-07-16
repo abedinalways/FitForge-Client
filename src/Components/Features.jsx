@@ -60,7 +60,7 @@ export default function Features() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="md:text-5xl font-extrabold text-center mb-12 text-white font-[Mulish]"
+        className="md:text-5xl text-3xl font-extrabold text-center mb-12 text-white font-[Mulish]"
       >
         Featured Highlights
       </motion.h2>

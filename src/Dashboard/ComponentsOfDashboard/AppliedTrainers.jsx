@@ -18,7 +18,7 @@ const AppliedTrainers = () => {
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
       const response = await axios.get(
-        'http://localhost:3000/applied-trainers',
+        'https://fitforge-sage.vercel.app/applied-trainers',
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -32,7 +32,7 @@ const AppliedTrainers = () => {
     mutationFn: async ({ trainerId, reason }) => {
       const token = localStorage.getItem('jwtToken');
       await axios.put(
-        `http://localhost:3000/applied-trainers/${trainerId}/reject`,
+        `https://fitforge-sage.vercel.app/applied-trainers/${trainerId}/reject`,
         { rejectionReason: reason },
         { headers: { Authorization: `Bearer ${token}` } }
       );

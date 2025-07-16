@@ -8,9 +8,12 @@ const Balance = () => {
     queryKey: ['balance'],
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
-      const response = await axios.get('http://localhost:3000/balance', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await axios.get(
+        'https://fitforge-sage.vercel.app/balance',
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
       return response.data;
     },
     onError: () => toast.error('Failed to fetch balance data'),

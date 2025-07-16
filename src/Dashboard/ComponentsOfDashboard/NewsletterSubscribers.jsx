@@ -9,7 +9,7 @@ const NewsletterSubscribers = () => {
     queryFn: async () => {
       const token = localStorage.getItem('jwtToken');
       const response = await axios.get(
-        'http://localhost:3000/newsletter-subscriber',
+        'https://fitforge-sage.vercel.app/newsletter-subscriber',
         {
           headers: { Authorization: `Bearer ${token}` },
         }

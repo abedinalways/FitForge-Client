@@ -45,7 +45,7 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
     try {
       // Create payment intent on the backend
       const { data } = await axios.post(
-        'http://localhost:3000/create-payment-intent',
+        'https://fitforge-sage.vercel.app/create-payment-intent',
         {
           amount: paymentData.price * 100, // Convert to cents
           currency: 'usd',
@@ -83,7 +83,7 @@ const CheckoutForm = ({ paymentData, onSuccess }) => {
         };
 
         const bookingResponse = await axios.post(
-          'http://localhost:3000/payment-booking',
+          'https://fitforge-sage.vercel.app/payment-booking',
           bookingData,
           {
             headers: {

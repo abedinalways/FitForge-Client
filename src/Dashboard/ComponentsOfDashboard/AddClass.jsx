@@ -15,7 +15,7 @@ const AddClass = () => {
   const addClass = useMutation({
     mutationFn: async data => {
       const token = localStorage.getItem('jwtToken');
-      await axios.post('http://localhost:3000/classes', data, {
+      await axios.post('https://fitforge-sage.vercel.app/classes', data, {
         headers: { Authorization: `Bearer ${token}` },
       });
     },

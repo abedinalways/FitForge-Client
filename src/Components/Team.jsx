@@ -11,7 +11,7 @@ import {
 import { Link } from 'react-router';
 
 const fetchData = async () => {
-  const res = await axios.get('http://localhost:3000/team');
+  const res = await axios.get('https://fitforge-sage.vercel.app/team');
   return res.data;
 };
 
@@ -29,7 +29,7 @@ const Team = () => {
   return (
     <div className="mt-6 px-4 sm:px-6 md:px-10 max-w-7xl mx-auto">
       {/* Heading */}
-      <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-center font-extrabold font-[Mulish] text-white mt-4 mb-8">
+      <h1 className="text-3xl  md:text-5xl lg:text-5xl text-center font-extrabold font-[Mulish] text-white mt-4 mb-8">
         Meet Our Trainers
       </h1>
 

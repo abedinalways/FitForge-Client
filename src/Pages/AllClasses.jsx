@@ -34,7 +34,7 @@ const AllClasses = () => {
     queryKey: ['classes', currentPage],
     queryFn: async () => {
       const response = await fetch(
-        `http://localhost:3000/allClasses?page=${currentPage}&limit=${classesPerPage}`
+        `https://fitforge-sage.vercel.app/allClasses?page=${currentPage}&limit=${classesPerPage}`
       );
       if (!response.ok) throw new Error('Failed to fetch classes');
       return response.json();
@@ -45,7 +45,9 @@ const AllClasses = () => {
   const { data: allTrainers = [], isLoading: trainersLoading } = useQuery({
     queryKey: ['trainers'],
     queryFn: async () => {
-      const response = await fetch('http://localhost:3000/allTrainer');
+      const response = await fetch(
+        'https://fitforge-sage.vercel.app/allTrainer'
+      );
       if (!response.ok) throw new Error('Failed to fetch trainers');
       return response.json();
     },
@@ -66,7 +68,7 @@ const AllClasses = () => {
           )
         )
       )
-      .slice(0, 5); 
+      .slice(0, 5);
   };
 
   // Handle page change

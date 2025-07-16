@@ -5,7 +5,6 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import toast from 'react-hot-toast';
 
-
 const Forum = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 6;
@@ -22,7 +21,7 @@ const Forum = () => {
     queryKey: ['posts', currentPage],
     queryFn: async () => {
       const response = await fetch(
-        `http://localhost:3000/posts?page=${currentPage}&limit=${postsPerPage}`
+        `https://fitforge-sage.vercel.app/posts?page=${currentPage}&limit=${postsPerPage}`
       );
       if (!response.ok) throw new Error('Failed to fetch posts');
       return response.json();
@@ -31,14 +30,17 @@ const Forum = () => {
 
   // Upvote mutation
   const upvoteMutation = useMutation({
-    mutationFn: async (postId) => {
-      const response = await fetch(`http://localhost:3000/posts/${postId}/upvote`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${jwtToken}`,
-          'Content-Type': 'application/json',
-        },
-      });
+    mutationFn: async postId => {
+      const response = await fetch(
+        `https://fitforge-sage.vercel.app/posts/${postId}/upvote`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${jwtToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Failed to upvote post');
@@ -48,7 +50,7 @@ const Forum = () => {
     onSuccess: () => {
       queryClient.invalidateQueries(['posts', currentPage]);
     },
-    onError: (error) => {
+    onError: error => {
       if (error.message.includes('Unauthorized')) {
         navigate('/login');
       }
@@ -57,14 +59,17 @@ const Forum = () => {
 
   // Downvote mutation
   const downvoteMutation = useMutation({
-    mutationFn: async (postId) => {
-      const response = await fetch(`http://localhost:3000/posts/${postId}/downvote`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${jwtToken}`,
-          'Content-Type': 'application/json',
-        },
-      });
+    mutationFn: async postId => {
+      const response = await fetch(
+        `https://fitforge-sage.vercel.app/posts/${postId}/downvote`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${jwtToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Failed to downvote post');
@@ -74,7 +79,7 @@ const Forum = () => {
     onSuccess: () => {
       queryClient.invalidateQueries(['posts', currentPage]);
     },
-    onError: (error) => {
+    onError: error => {
       if (error.message.includes('Unauthorized')) {
         navigate('/login');
       }
@@ -97,7 +102,7 @@ const Forum = () => {
   };
 
   // Handle page change
-  const handlePageChange = (pageNumber) => {
+  const handlePageChange = pageNumber => {
     setCurrentPage(pageNumber);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -131,7 +136,8 @@ const Forum = () => {
     );
   }
 
-  const { posts = [], pagination = { totalPages: 1, totalPosts: 0 } } = postsData || {};
+  const { posts = [], pagination = { totalPages: 1, totalPosts: 0 } } =
+    postsData || {};
 
   return (
     <div className="min-h-screen bg-black">

@@ -31,7 +31,7 @@ function CheckIcon() {
 }
 
 const paymentData = async () => {
-  const res = await axios.get('http://localhost:3000/payment');
+  const res = await axios.get('https://fitforge-sage.vercel.app/payment');
   return res.data;
 };
 

@@ -55,7 +55,7 @@ const ApplyTrainerForm = () => {
       const token = localStorage.getItem('jwtToken');
       if (!token) throw new Error('No token found');
       const response = await axios.post(
-        'http://localhost:3000/apply-trainer',
+        'https://fitforge-sage.vercel.app/apply-trainer',
         formData,
         {
           headers: { Authorization: `Bearer ${token}` },

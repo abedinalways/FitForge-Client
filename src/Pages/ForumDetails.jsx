@@ -1,4 +1,3 @@
-
 import React, { useContext } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, useNavigate } from 'react-router';
@@ -21,7 +20,9 @@ const ForumDetail = () => {
   } = useQuery({
     queryKey: ['post', id],
     queryFn: async () => {
-      const response = await fetch(`http://localhost:3000/posts/${id}`);
+      const response = await fetch(
+        `https://fitforge-sage.vercel.app/posts/${id}`
+      );
       if (!response.ok) throw new Error('Failed to fetch post');
       return response.json();
     },
@@ -30,13 +31,16 @@ const ForumDetail = () => {
   // Upvote mutation
   const upvoteMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`http://localhost:3000/posts/${id}/upvote`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${jwtToken}`,
-          'Content-Type': 'application/json',
-        },
-      });
+      const response = await fetch(
+        `https://fitforge-sage.vercel.app/posts/${id}/upvote`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${jwtToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Failed to upvote post');
@@ -57,7 +61,7 @@ const ForumDetail = () => {
   const downvoteMutation = useMutation({
     mutationFn: async () => {
       const response = await fetch(
-        `http://localhost:3000/posts/${id}/downvote`,
+        `https://fitforge-sage.vercel.app/posts/${id}/downvote`,
         {
           method: 'POST',
           headers: {

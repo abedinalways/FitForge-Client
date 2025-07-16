@@ -4,8 +4,7 @@ import React from 'react';
 import toast from 'react-hot-toast';
 import Swal from 'sweetalert2';
 const NewsLetter = () => {
-
-  const handleSubscriber = async(e)=> {
+  const handleSubscriber = async e => {
     e.preventDefault();
     const form = e.target;
     const name = form.name.value;
@@ -15,9 +14,12 @@ const NewsLetter = () => {
       toast.error('Please enter a valid email address.');
       return;
     }
-    const subscriber = { name, email }
+    const subscriber = { name, email };
     try {
-      const res = await axios.post('http://localhost:3000/subscriber', subscriber);
+      const res = await axios.post(
+        'https://fitforge-sage.vercel.app/subscriber',
+        subscriber
+      );
       if (res.data.insertedId) {
         Swal.fire({
           position: 'top-end',
@@ -34,8 +36,8 @@ const NewsLetter = () => {
       if (!error.response || error.response.status !== 401) {
         toast.error('Failed to Subscribe. Please try again.');
       }
-    };
-  }
+    }
+  };
   return (
     <div className="flex flex-col justify-center items-center mt-12 mb-6">
       <h1 className=" font-[Mulish] font-extrabold text-center md:text-5xl text-white">
@@ -44,7 +46,10 @@ const NewsLetter = () => {
       <p>
         Stay updated with the latest fitness articles, tips, and challenges.
       </p>
-      <form onSubmit={handleSubscriber} className="flex max-w-md flex-col gap-4 px-6 py-8 md:px-12 md:py-10 rounded-2xl shadow-2xl bg-gray-800 font-[suse]">
+      <form
+        onSubmit={handleSubscriber}
+        className="flex max-w-md flex-col gap-4 px-6 py-8 md:px-12 md:py-10 rounded-2xl shadow-2xl bg-gray-800 font-[suse]"
+      >
         <div className="flex gap-8 items-center justify-center">
           <div>
             <Label htmlFor="email1">Your Email </Label>
@@ -52,7 +57,7 @@ const NewsLetter = () => {
           <TextInput
             id="email1"
             type="email"
-            name='email'
+            name="email"
             placeholder="name@gmail.com"
             required
             className="w-60"
@@ -65,7 +70,7 @@ const NewsLetter = () => {
           <TextInput
             id="name1"
             type="text"
-            name='name'
+            name="name"
             placeholder="your name"
             required
             className="w-60"

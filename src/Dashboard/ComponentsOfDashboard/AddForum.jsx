@@ -13,7 +13,7 @@ const AddForum = () => {
   const addForum = useMutation({
     mutationFn: async data => {
       const token = localStorage.getItem('jwtToken');
-      await axios.post('http://localhost:3000/posts', data, {
+      await axios.post('https://fitforge-sage.vercel.app/posts', data, {
         headers: { Authorization: `Bearer ${token}` },
       });
     },

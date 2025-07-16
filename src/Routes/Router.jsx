@@ -20,7 +20,6 @@ import TrainerRoute from './TrainerRoute';
 
 import MemberRoute from './MemberRoute';
 
-
 import NewsletterSubscribers from '../Dashboard/ComponentsOfDashboard/NewsletterSubscribers';
 import AllTrainers from '../Dashboard/ComponentsOfDashboard/AllTrainers';
 import AppliedTrainers from '../Dashboard/ComponentsOfDashboard/AppliedTrainers';
@@ -35,7 +34,6 @@ import Profile from '../Dashboard/ComponentsOfDashboard/Profile';
 import BookedTrainer from '../Dashboard/ComponentsOfDashboard/BookedTrainer';
 import ApplyTrainerForm from '../Dashboard/ComponentsOfDashboard/ApplyTrainerForm';
 import ForumDetail from '../Pages/ForumDetails';
-
 
 const router = createBrowserRouter([
   {
@@ -57,7 +55,7 @@ const router = createBrowserRouter([
           <span className="loading loading-ball loading-xs"></span>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/allTrainer/${params.id}`),
+          fetch(`https://fitforge-sage.vercel.app/allTrainer/${params.id}`),
         Component: TrainerDetails,
       },
       {
@@ -66,7 +64,7 @@ const router = createBrowserRouter([
           <span className="loading loading-ball loading-xs"></span>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/trainer/${params.id}`),
+          fetch(`https://fitforge-sage.vercel.app/trainer/${params.id}`),
         element: (
           <PrivateRoute>
             <TrainerBooking />
@@ -82,7 +80,7 @@ const router = createBrowserRouter([
           const url = new URL(request.url);
           const trainerId = url.searchParams.get('trainerId');
           if (!trainerId) throw new Error('Trainer ID is required');
-          return fetch(`http://localhost:3000/trainer/${trainerId}`);
+          return fetch(`https://fitforge-sage.vercel.app/trainer/${trainerId}`);
         },
         element: (
           <PrivateRoute>
@@ -100,7 +98,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/forum/:id',
-        Component:ForumDetail,
+        Component: ForumDetail,
       },
       {
         path: '/login',
