@@ -12,7 +12,7 @@ import { Link } from 'react-router';
 
 const fetchData = async () => {
   const res = await axios.get('https://fitforge-sage.vercel.app/team');
-  return res.data;
+  return res?.data || [];
 };
 
 const Team = () => {
@@ -50,20 +50,20 @@ const Team = () => {
               className="mx-0 flex items-center justify-center"
             >
               <img
-                src={trainer.photo}
+                src={trainer?.photo}
                 className="rounded-xl object-cover w-full h-48 sm:h-56 md:h-64"
-                alt={trainer.name}
+                alt={trainer?.name}
               />
             </CardHeader>
 
             {/* Card Body */}
             <CardBody className="flex flex-col flex-grow">
               <Typography className="text-lg sm:text-xl font-bold text-center sm:text-left">
-                {trainer.name}
+                {trainer?.name}
               </Typography>
 
               <p className="line-clamp-3 text-sm sm:text-base mt-2 text-gray-300">
-                {trainer.bio}
+                {trainer?.bio}
               </p>
 
               {/* Expertise */}
@@ -72,7 +72,7 @@ const Team = () => {
                   Areas of Expertise:
                 </Typography>
                 <div className="flex flex-wrap gap-2">
-                  {trainer.expertise.map((skill, idx) => (
+                  {trainer?.expertise.map((skill, idx) => (
                     <span
                       key={idx}
                       className="bg-blue-100 font-[sora] text-xs sm:text-sm text-blue-950 px-2 py-1 rounded-full font-semibold"
@@ -85,7 +85,7 @@ const Team = () => {
             </CardBody>
 
             {/* Button */}
-            <Link to={`/allTrainer/${trainer._id}`} className="mt-4">
+            <Link to={`/allTrainer/${trainer?._id}`} className="mt-4">
               <Button className="w-full py-2 text-sm sm:text-base bg-lime-300 text-blue-950 font-semibold hover:bg-lime-400 transition-colors">
                 See details
               </Button>

@@ -6,7 +6,7 @@ import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import Orb from '../Backgrounds/Orb/Orb';
 const fetchData = async () => {
   const res = await axios.get('https://fitforge-sage.vercel.app/reviews');
-  return res.data;
+  return res?.data || [];
 };
 const Reviews = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -30,7 +30,11 @@ const Reviews = () => {
       prevIndex + itemsPerPage >= data.length ? 0 : prevIndex + itemsPerPage
     );
   };
-  const currentReviews = data.slice(currentIndex, currentIndex + itemsPerPage);
+
+  const currentReviews = Array.isArray(data)
+    ? data.slice(currentIndex, currentIndex + itemsPerPage)
+    : [];
+
   return (
     <>
       <h1 className="md:text-5xl text-3xl text-center font-extrabold font-[Mulish] text-white mt-12 mb-4">
@@ -51,15 +55,15 @@ const Reviews = () => {
               className="bg-gray-100 p-6 rounded-lg shadow-md h-full flex flex-col justify-between"
             >
               <FaQuoteLeft className="text-3xl text-blue-500 mb-4" />
-              <p className="text-gray-700 flex-grow">{review.comment}</p>
+              <p className="text-gray-700 flex-grow">{review?.comment}</p>
               <div className="flex items-center mt-6">
                 <img
-                  src={review.image}
-                  alt={review.name}
+                  src={review?.image}
+                  alt={review?.name}
                   className="w-12 h-12 rounded-full mr-4"
                 />
                 <div>
-                  <h4 className="font-bold">{review.name}</h4>
+                  <h4 className="font-bold">{review?.name}</h4>
                 </div>
               </div>
             </div>

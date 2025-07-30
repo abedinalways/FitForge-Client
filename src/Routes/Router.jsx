@@ -34,11 +34,13 @@ import Profile from '../Dashboard/ComponentsOfDashboard/Profile';
 import BookedTrainer from '../Dashboard/ComponentsOfDashboard/BookedTrainer';
 import ApplyTrainerForm from '../Dashboard/ComponentsOfDashboard/ApplyTrainerForm';
 import ForumDetail from '../Pages/ForumDetails';
+import ErrorPage from '../Components/ErrorPage';
 
 const router = createBrowserRouter([
   {
     path: '/',
     Component: Root,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -56,6 +58,7 @@ const router = createBrowserRouter([
         ),
         loader: ({ params }) =>
           fetch(`https://fitforge-sage.vercel.app/allTrainer/${params.id}`),
+        errorElement: <ErrorPage />,
         Component: TrainerDetails,
       },
       {
@@ -65,6 +68,7 @@ const router = createBrowserRouter([
         ),
         loader: ({ params }) =>
           fetch(`https://fitforge-sage.vercel.app/trainer/${params.id}`),
+        errorElement: <ErrorPage />,
         element: (
           <PrivateRoute>
             <TrainerBooking />
@@ -82,6 +86,7 @@ const router = createBrowserRouter([
           if (!trainerId) throw new Error('Trainer ID is required');
           return fetch(`https://fitforge-sage.vercel.app/trainer/${trainerId}`);
         },
+        errorElement: <ErrorPage />,
         element: (
           <PrivateRoute>
             <Payment />
@@ -113,6 +118,7 @@ const router = createBrowserRouter([
   {
     path: '/dashboard',
     Component: DashboardLayout,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: 'admin/newsletter-subscribers',

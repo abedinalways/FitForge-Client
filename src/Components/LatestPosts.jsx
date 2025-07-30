@@ -14,7 +14,7 @@ import { Link } from 'react-router';
 
 const fetchData = async () => {
   const res = await axios.get('https://fitforge-sage.vercel.app/posts');
-  return res.data;
+  return res?.data || [];
 };
 
 const LatestPosts = () => {
@@ -67,7 +67,7 @@ const LatestPosts = () => {
                   color="transparent"
                   className="m-0 rounded-none"
                 >
-                  <img src={post.image} className="w-full" />
+                  <img src={post?.image} className="w-full" />
                 </CardHeader>
                 <CardBody>
                   <Typography
@@ -75,14 +75,14 @@ const LatestPosts = () => {
                     color="blue-gray"
                     className="font-[suse]"
                   >
-                    {post.title}
+                    {post?.title}
                   </Typography>
                   <p
                     variant="lead"
                     color="gray"
                     className="mt-3 font-normal line-clamp-2"
                   >
-                    {post.description}
+                    {post?.description}
                   </p>
                   <Link className="undeline text-lime-100 font-bold">
                     See Details
@@ -91,11 +91,11 @@ const LatestPosts = () => {
                 <CardFooter className="flex items-center justify-between">
                   <div className="flex items-center -space-x-3">
                     <h2 className="text-sm font-bold text-lime-300">
-                      Author: {post.writer}
+                      Author: {post?.writer}
                     </h2>
                   </div>
                   <Typography className="font-normal text-xs">
-                    {post.date}
+                    {post?.date}
                   </Typography>
                 </CardFooter>
               </Card>

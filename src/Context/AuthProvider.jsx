@@ -52,7 +52,7 @@ const AuthProvider = ({ children }) => {
     if (token && storedUser) {
       setJwtToken(token);
       setUser(JSON.parse(storedUser));
-      fetchUserInfo(token); // refresh role from backend
+      fetchUserInfo(token);
     }
     setLoading(false);
   }, []);
